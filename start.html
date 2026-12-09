@@ -327,6 +327,42 @@ body.onmint .brand circle{fill:#fff}
 .js .slide.on .fb{opacity:1;transform:none}
 .js .slide.on .fb1{transition-delay:1.6s}.js .slide.on .fb2{transition-delay:1.9s}.js .slide.on .fb3{transition-delay:2.2s}
 @media(prefers-reduced-motion:reduce){.js .anim,.js .pop,.js .fb{opacity:1!important;transform:none!important;transition:none!important}}
+.task{margin-top:12px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;max-width:40em}
+.task b{display:block;font-family:var(--h);font-weight:600;font-size:16px;color:var(--mint);margin-bottom:3px}
+.task span{font-size:15px;color:rgba(255,255,255,.85)}
+@media(max-width:820px){.task{padding:12px 14px}.task b{font-size:14.5px}.task span{font-size:14px}}
+.proof{margin:12px 0 0;display:inline-block;background:rgba(24,224,140,.16);border-left:4px solid var(--mint);border-radius:8px;padding:8px 12px;font-size:15.5px;font-weight:500;max-width:34em}
+.nums.n4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.nums.n4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.nums.n4{grid-template-columns:1fr 1fr;gap:8px}.nums.n4 .n{font-size:24px}.two .proof{font-size:13.5px;padding:6px 10px;margin-top:8px}.proof{font-size:14.5px}}
+@media(max-width:820px) and (max-height:700px){
+  .slide{padding:46px 14px 70px}
+  .brand{top:10px}
+  h1{font-size:28px} h2,.two h2{font-size:21px;margin-bottom:6px}
+  .kick{font-size:11px;margin-bottom:6px}
+  .lead,.two .lead{font-size:14px;line-height:1.35}
+  .proof,.two .proof{font-size:12.5px;padding:5px 9px;margin-top:6px}
+  .chat{padding:7px 8px 8px;gap:4px}
+  .msg{font-size:12px;padding:5px 8px 3px}.msg .t{font-size:9.5px}
+  .chk{font-size:11px}
+  .phone .top{padding:6px 10px}.phone .who{font-size:13px}
+  .pic{width:100px;height:54px}
+  .min{padding:6px 12px;margin-top:4px}.min b{font-size:16px}.min span{font-size:12.5px}
+  .vsh span,.vsr span{padding:6px 9px;font-size:12.5px}
+  .task{margin-top:8px;padding:9px 12px}.task span{font-size:12.5px}
+  .num{padding:10px 12px}.nums.n4 .n{font-size:20px}.num p{font-size:12.5px}
+  .th{padding:11px 13px}.th span{font-size:13px}
+  .sdr{padding:9px 12px}.sdr b{font-size:14px}.sdr div:last-child{font-size:13px}
+  .dapp{padding:9px;font-size:12.5px}.dc{padding:6px 8px}.dc b{font-size:13.5px}.dc span{font-size:10.5px}
+  .dbox{padding:8px 10px;margin-top:6px}.dl{font-size:12px;padding:2px 0}
+  .drow{padding:8px 10px;margin-bottom:6px}.adv{padding:8px 10px;margin-bottom:6px}.adv span{font-size:11.5px}
+  .kt{padding:4px 14px 10px}.kt .ki{font-size:14px;padding:5px 0 1px}.kt .kc{font-size:13px}
+  .p3{padding:10px 14px}.p3 b{font-size:21px}
+  .need li{padding:8px 12px;font-size:14px}.need li span{font-size:12.5px}
+  .term{margin-top:10px;padding:9px 14px}.term b{font-size:20px}
+  .huge{font-size:96px}.dnum{font-size:110px}
+  .nav{bottom:14px}.nav button{width:42px;height:42px}.cnt{bottom:26px}
+}
 @media print{.js .anim,.js .pop,.js .fb{opacity:1;transform:none}}
 @media print{
   body{overflow:visible}
@@ -355,7 +391,7 @@ body.onmint .brand circle{fill:#fff}
   <div>
     <p class="kick">Тариф «Старт» · для заведения с одной точкой</p>
     <h1>Агент принимает заказы в WhatsApp и помогает вашей доставке <em>зарабатывать больше</em></h1>
-    <div class="chips"><span><b>1 мин</b> до кассы</span><span><b>753</b> заказа</span><span><b>24/7</b></span></div>
+    <div class="chips"><span><b>11 сек</b> ответ</span><span><b>748</b> заказов</span><span><b>0</b> ошибок в сумме</span></div>
     <div class="hint"><b>→</b> листайте</div>
   </div>
   <div class="heroviz">
@@ -370,9 +406,9 @@ body.onmint .brand circle{fill:#fff}
         <div class="msg a">✨ ✅ Заказ № 459 в кассе<span class="t">11:58</span></div>
       </div>
     </div>
-    <div class="fb fb1"><b>1 минута</b><span>от сообщения до кассы</span></div>
-    <div class="fb fb2"><b>753</b><span>заказа уже приняла</span></div>
-    <div class="fb fb3"><b>24/7</b><span>без выходных</span></div>
+    <div class="fb fb1"><b>11 секунд</b><span>обычно отвечает гостю</span></div>
+    <div class="fb fb2"><b>748</b><span>заказов уже приняла</span></div>
+    <div class="fb fb3"><b>0</b><span>ошибок в сумме</span></div>
   </div>
 </div></section>
 <section class="slide"><div class="in">
@@ -380,7 +416,7 @@ body.onmint .brand circle{fill:#fff}
   <h2>Гость написал — и ждёт ответа. Пока ждёт — <em>уходит к соседям</em></h2>
   <p class="lead">Человек не всегда у телефона: молитва, пересменка, вечерний завал. А в пик сообщения копятся в очередь.</p>
 </div></section><section class="slide"><div class="in two">
-  <div><p class="kick">Решение · Агента зовут Амина</p><h2>Амина отвечает за секунды. <em>Всем сразу</em></h2><p class="lead">Считает чек по меню, отправляет заказ в кассу. Сложный случай — передаёт человеку.</p><div class="min"><b>1 минута</b><span>от первого сообщения до заказа в кассе</span></div></div>
+  <div><p class="kick">Решение · Агента зовут Амина</p><h2>Амина отвечает за секунды. <em>Всем сразу</em></h2><p class="lead">Считает чек по меню, отправляет заказ в кассу. Сложный случай — передаёт человеку.</p><div class="min"><b>11 секунд</b><span>обычно отвечает гостю. Весь заказ — около минуты</span></div></div>
   <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
 <div class="chat">
 <div class="msg g">Мексикано 1
@@ -392,9 +428,9 @@ body.onmint .brand circle{fill:#fff}
 </div></div>
 </div></section><section class="slide dark"><div class="in">
   <p class="kick">Уже работает</p>
-  <p class="huge" data-count="753">753</p>
-  <h2>заказа уже приняла Амина <em>у наших клиентов</em></h2>
-  <p class="lead">С живыми гостями, каждый день, без выходных.</p>
+  <p class="huge" data-count="748">748</p>
+  <h2>заказов уже приняла Амина <em>на 811&nbsp;225&nbsp;₽</em></h2>
+  <p class="lead">У первого клиента, за 32 рабочих дня. 795 гостей написали Амине.</p>
 </div></section><section class="slide"><div class="in two">
   <div><p class="kick">Умная</p><h2>Пишут как угодно — <em>Амина поймёт</em></h2><p class="lead">По-русски и по-чеченски, с ошибками. Разбирает список из семи блюд с просьбами вроде «без болгарки». Узнаёт блюдо по картинке, понимает точку на карте вместо адреса.</p></div>
   <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
@@ -412,25 +448,39 @@ body.onmint .brand circle{fill:#fff}
     <div class="vsr"><span>Ошибается в цене, считает в уме</span><span>Цены и суммы — из вашей кассы</span></div>
     <div class="vsr"><span>Забывает просьбу «без лука»</span><span>Ставит просьбу прямо под блюдом</span></div>
     <div class="vsr"><span>Не знает, что блюдо кончилось</span><span>Видит стоп-лист и предлагает замену</span></div>
-    <div class="vsr"><span>Отвечает по одному</span><span>Отвечает всем сразу, за секунды</span></div>
+    <div class="vsr"><span>Отвечает по одному</span><span>Отвечает всем сразу — обычно за 11 секунд</span></div>
     <div class="vsr"><span>Устаёт, болеет, уходит на перерыв</span><span>Работает круглосуточно</span></div>
   </div>
-  <p class="small" style="margin-top:12px">Жалоба, просьба позвать человека, изменение заказа — Амина сама передаёт кассиру.</p>
-</div></section><section class="slide dark"><div class="in">
-  <h2>Первые результаты <em>у клиента</em></h2>
-  <div class="nums">
-    <div class="num"><p class="n">Каждый 4-й гость вернулся</p><p>и заказал снова — за первые три недели работы Амины</p></div>
-    <div class="num"><p class="n">Чек вырос с 1&nbsp;725 до 2&nbsp;485&nbsp;₽</p><p>Амина подсказала, сколько не хватает до бесплатной доставки, — гость дозаказал</p></div>
-    <div class="num"><p class="n">Заказ на 780&nbsp;₽ не потерялся</p><p>Кухня не успевала, приём стоял на паузе — Амина сама написала гостю, когда приём открылся</p></div>
+  <p class="proof">Ни одной ошибки в сумме — проверили все 748 заказов.</p><p class="small" style="margin-top:8px">Жалоба, просьба позвать человека, изменение заказа — Амина сама передаёт кассиру.</p>
+</div></section>
+<section class="slide"><div class="in">
+  <p class="kick">Без обучения</p>
+  <h2>Амину не надо учить <em>и уговаривать продавать</em></h2>
+  <div class="vs">
+    <div class="vsh"><span>Новый оператор</span><span>Амина</span></div>
+    <div class="vsr"><span>Учить меню, цены, зоны доставки</span><span>Знает всё с первого дня — берёт из кассы</span></div>
+    <div class="vsr"><span>Новое блюдо — снова объяснять</span><span>Появилось в кассе — Амина уже предлагает</span></div>
+    <div class="vsr"><span>Мотивировать поднимать средний чек</span><span>Предлагает добавку в каждом заказе — сама</span></div>
+    <div class="vsr"><span>Уволился — учить следующего</span><span>Никуда не уходит</span></div>
   </div>
-  <p class="src">Замерено по перепискам и заказам первого клиента с Аминой.</p>
+  <div class="task"><b>Нужно продать конкретное блюдо?</b><span>Остатков много или подходит срок — дайте Амине задание, и она будет предлагать его каждому гостю.</span></div>
+</div></section><section class="slide dark"><div class="in">
+  <p class="kick">Первый клиент · 3 ноября — 8 декабря</p>
+  <h2>Результаты <em>в цифрах</em></h2>
+  <div class="nums n4">
+    <div class="num"><p class="n">8 из 10</p><p>гостей, которые начали заказ, оформили его до конца</p></div>
+    <div class="num"><p class="n">19 из 20</p><p>разговоров Амина провела сама, без человека</p></div>
+    <div class="num"><p class="n">57%</p><p>заказов сделали вернувшиеся гости</p></div>
+    <div class="num"><p class="n">41%</p><p>заказов пришли вечером, с 20 до 23, — в самый завал. Амина отвечала так же быстро</p></div>
+  </div>
+  <p class="src">Посчитано по всем живым разговорам и заказам первого клиента: 748 заказов, 795 гостей.</p>
 </div></section><section class="slide"><div class="in">
   <p class="kick">Главное</p>
   <h2>Как Амина помогает <em>зарабатывать больше</em></h2>
   <div class="three">
     <div class="th"><div class="i">1</div><b>Не теряет гостей</b><span>Кухня не успевает, вы ещё закрыты, блюдо кончилось — гость всё равно уходит с заказом</span></div>
     <div class="th"><div class="i">2</div><b>Поднимает чек</b><span>Показывает, сколько не хватает до бесплатной доставки, и предлагает то, что обычно берут к заказу</span></div>
-    <div class="th"><div class="i">3</div><b>Возвращает гостя</b><span>Сама сообщает, что заказ готов. Удобно заказывать — заказывают снова</span></div>
+    <div class="th"><div class="i">3</div><b>Возвращает гостя</b><span>Удобно заказывать — заказывают снова. Вернувшиеся гости дают 57% заказов</span></div>
   </div>
 </div></section><section class="slide mint"><div class="in">
   <p class="dnum">1</p>
@@ -438,7 +488,7 @@ body.onmint .brand circle{fill:#fff}
   <p class="lead">Кухня не успевает, вы ещё закрыты, блюдо кончилось — гость всё равно уходит с заказом</p>
 </div></section>
 <section class="slide"><div class="in two">
-  <div><p class="kick">1 · Не теряет гостей</p><h2>Кухня не успевает — <em>гость не теряется</em></h2><p class="lead">В завал кассир одной кнопкой ставит приём заказов на паузу. Амина запоминает каждого, кто написал в это время, и сама пишет ему, как только приём снова открыт.</p></div>
+  <div><p class="kick">1 · Не теряет гостей</p><h2>Кухня не успевает — <em>гость не теряется</em></h2><p class="lead">В завал кассир одной кнопкой ставит приём на паузу. Амина запоминает, кто написал, и сама пишет ему, когда приём снова открыт.</p><p class="proof">За месяц приём вставал на паузу 27 раз. Гости, которых Амина вернула, заказали на 4&nbsp;555&nbsp;₽.</p></div>
   <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
 <div class="chat">
 <div class="msg g">Крисби бургер 1, Унаги чиккен 1, кола<span class="t">14:19 <i class="tk">✓✓</i></span></div>
@@ -472,11 +522,11 @@ body.onmint .brand circle{fill:#fff}
   <p class="lead">Гость сам добавляет к заказу — без уговоров</p>
 </div></section>
 <section class="slide"><div class="in two">
-  <div><p class="kick">2 · Поднимает чек</p><h2>Гость сам добирает <em>до бесплатной доставки</em></h2><p class="lead">В чеке Амина пишет, сколько не хватает до бесплатной доставки. Добавить блюдо гостю выгоднее, чем платить за доставку, — и он добавляет.</p><p class="small mh">Вспомнил что-то после оформления — Амина добавит к тому же заказу, курьер повезёт всё вместе.</p></div>
+  <div><p class="kick">2 · Поднимает чек</p><h2>Гость сам добирает <em>до бесплатной доставки</em></h2><p class="lead">В чеке Амина пишет, сколько не хватает до бесплатной доставки. Добавить блюдо гостю выгоднее, чем платить за доставку, — и он добавляет.</p><p class="proof">После подсказки каждый 4-й гость добавил блюдо — в среднем на 323&nbsp;₽.</p></div>
   <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
 <div class="chat">
 <div class="msg a">✨ Записала.<div class="chk">Шаурма ×5, наггетсы, фри, соус, Липтон ×2<br><b>Сумма: 1 725 р.</b><span class="hl">🛵 До бесплатной доставки не хватает 275 р.</span></div>Оформляю?<span class="t">12:55</span></div>
-<div class="msg g">Да<span class="t">12:55 <i class="tk">✓✓</i></span></div>
+
 <div class="msg g">Ещё хотим добавить 2 фахито<span class="t">13:10 <i class="tk">✓✓</i></span></div>
 <div class="msg a">✨ Добавила к заказу. Вместе — 2 485 ₽, доставка бесплатная<span class="t">13:11</span></div>
 </div></div>
@@ -492,7 +542,7 @@ body.onmint .brand circle{fill:#fff}
 </div></section><section class="slide mint"><div class="in">
   <p class="dnum">3</p>
   <h2>Возвращает гостя</h2>
-  <p class="lead">Удобно заказывать — заказывают снова</p>
+  <p class="lead">27% гостей вернулись за новым заказом — и сделали 57% всех заказов</p>
 </div></section>
 <section class="slide"><div class="in two">
   <div><p class="kick">3 · Возвращает гостя</p><h2>Гость не ждёт у стойки — <em>Амина сама скажет</em></h2><p class="lead">Кухня отметила заказ готовым в кассе — Амина тут же пишет гостю «можно забирать». Сервис как у больших сетей. А где удобно — туда возвращаются.</p></div>
@@ -541,8 +591,8 @@ body.onmint .brand circle{fill:#fff}
   <div class="dapp">
     <div class="dh"><b>Неделя</b><span class="tag dk">Пример</span></div>
     <div class="dg3">
-      <div class="dc"><b>51 200 ₽</b><span>Выручка</span></div>
-      <div class="dc"><b>1 113 ₽</b><span>Средний чек</span></div>
+      <div class="dc"><b>49 910 ₽</b><span>Выручка</span></div>
+      <div class="dc"><b>1 085 ₽</b><span>Средний чек</span></div>
       <div class="dc"><b>46</b><span>Заказов</span></div>
       <div class="dc"><b>58</b><span>Разговоров</span></div>
       <div class="dc"><b>79%</b><span>С заказом</span></div>
@@ -552,7 +602,7 @@ body.onmint .brand circle{fill:#fff}
       <div class="dl"><span>Написали, когда не работали, и не заказали</span><b>2</b></div>
       <div class="dl"><span>Не заказали после «нет в наличии»</span><b>3</b></div>
     </div>
-    <div class="dbox"><div class="dl"><span><b class="dbig">30%</b> повторные заказы<br><small>14 из 46 — от гостей, которые уже заказывали</small></span></div></div>
+    <div class="dbox"><div class="dl"><span><b class="dbig">57%</b> повторные заказы<br><small>26 из 46 — от гостей, которые уже заказывали</small></span></div></div>
   </div>
 </div></section><section class="slide"><div class="in two">
   <div><p class="kick">Советы на неделю</p><h2>Амина подскажет, <em>какую акцию сделать и что снять</em></h2>
@@ -579,6 +629,7 @@ body.onmint .brand circle{fill:#fff}
     <div class="p3"><b>30 000 ₽</b><span>через месяц</span></div>
     <div class="p3"><b>30 000 ₽</b><span>ещё через месяц</span></div>
   </div>
+  <p class="proof">Амина начинает принимать заказы уже со второго месяца — пока вы ещё платите за внедрение частями.</p>
 </div></section><section class="slide dark"><div class="in">
   <p class="kick">Цена · подписка</p>
   <h2>Подписка — <em>12 000 ₽ в месяц</em></h2>
