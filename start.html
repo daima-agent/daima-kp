@@ -47,6 +47,9 @@ section{margin-top:64px}
 @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid,.grid.two{grid-template-columns:1fr}}
 
+.lever{font-family:var(--h);font-weight:600;font-size:18px;letter-spacing:-.01em;margin:30px 0 14px}
+.lever:first-of-type{margin-top:0}
+.label+.lever{margin-top:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
 .card.rev{border-color:rgba(24,224,140,.55)}
 .soon{margin-top:14px;background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:22px 24px}
@@ -86,6 +89,14 @@ section{margin-top:64px}
 .shots.pack>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 14px;display:inline-block;width:100%}
 @media(max-width:700px){.shots.pack{columns:1}}
 .shot{margin:0}
+.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.dtabs button{font-family:var(--b);font-size:14.5px;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.dtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dfig{display:none;grid-template-columns:minmax(0,400px) 1fr;gap:32px;align-items:center}
+.dfig.on{display:grid}
+.dfig figcaption{font-size:19px;line-height:1.5;margin:0}
+@media(max-width:700px){.dfig{grid-template-columns:1fr;gap:4px}.dfig figcaption{font-size:16px;margin-top:12px}}
+@media print{.dtabs{display:none}.dfig{display:grid;margin-bottom:20px}}
 .phone{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#ECEFE9}
 .phone .bar2{display:flex;align-items:center;gap:10px;background:var(--card);padding:12px 14px;border-bottom:1px solid var(--line)}
 .phone .av{width:34px;height:34px;border-radius:99px;background:var(--mint);flex:none;display:flex;align-items:center;justify-content:center}
@@ -148,6 +159,30 @@ section{margin-top:64px}
 .st.ok{background:var(--mint);border-color:var(--mint)}
 .st.w{border-color:var(--ink)}
 
+.mgr{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;align-items:start}
+@media(max-width:760px){.mgr{grid-template-columns:1fr}}
+.mapp{max-width:none}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
+.mrow div{font-size:12.5px;color:#4B5651}
+.mrow b{display:block;font-family:var(--h);font-size:19px;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px;white-space:nowrap}
+.mret{margin:0 16px 8px;background:var(--mint);border-radius:12px;padding:10px 12px;font-size:14px}
+.mret b{font-family:var(--h)}
+.msec{padding:16px 16px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4B5651;font-weight:600}
+.big72{background:var(--ink);color:#fff;border-radius:22px;padding:28px}
+.big72 .n{font-family:var(--h);font-weight:800;font-size:72px;line-height:1;letter-spacing:-.04em;margin:0 0 12px;color:var(--mint)}
+.big72 p{margin:0 0 12px;font-size:17px;line-height:1.45}
+.big72 .k{color:rgba(255,255,255,.72);font-size:15.5px;margin:0}
+.mlist{margin:14px 0 0;padding:20px 22px;list-style:none;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.mlist li{position:relative;padding-left:21px;font-size:15.5px}
+.mlist li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:99px;background:var(--mint)}
+
+@media(max-width:560px){
+  .grid.feat{grid-template-columns:1fr 1fr;gap:10px}
+  .grid.feat .card{padding:16px 14px}
+  .grid.feat .card svg{width:22px;height:22px;margin-bottom:10px}
+  .grid.feat .card h3{font-size:14.5px;margin:0}
+  .grid.feat .card p{display:none}
+}
 /* ——— плитки выгоды ——— */
 .tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px}
 .tile .big{font-family:var(--h);font-weight:700;font-size:40px;line-height:1;
@@ -244,12 +279,33 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
   </div>
 
   <h1>Тариф <em>Старт</em></h1>
-  <p class="lede">Амина — ИИ-сотрудник. Переписывается с гостями в WhatsApp, принимает заказы и сразу отдаёт их на кассу. Работает круглосуточно, без выходных и пересменок.</p>
+  <p class="lede">Амина принимает заказы в WhatsApp и помогает вашей доставке расти: не терять гостей, поднимать чек и возвращать гостя снова.</p>
   <p class="sub">Тариф «Старт» — для заведения с одной точкой</p>
   <div class="bar"></div>
 
   <section>
-    <p class="label">Как это влияет на выручку</p>
+    <p class="label">Первые результаты у Кясры</p>
+    <div class="stats">
+      <div class="stat">
+        <p class="n">Каждый 4-й</p>
+        <p><span class="dot"></span>гость вернулся и заказал снова: 73 гостя из 284 за первые три недели работы Амины</p>
+      </div>
+      <div class="stat">
+        <p class="n">+760<small> ₽</small></p>
+        <p><span class="dot"></span>к чеку: гость узнал, сколько не хватает до бесплатной доставки, и дозаказал — чек вырос с 1&nbsp;725 до 2&nbsp;485&nbsp;₽</p>
+      </div>
+      <div class="stat">
+        <p class="n">780<small> ₽</small></p>
+        <p><span class="dot"></span>заказ, который не потерялся: приём был на паузе, Амина сама написала гостю, как только кассир её снял</p>
+      </div>
+    </div>
+    <p class="proof-src">Замерено по перепискам и заказам Кясры, первого заведения с Аминой.</p>
+  </section>
+
+  <section>
+    <p class="label">Три способа, которыми Амина растит доставку</p>
+
+    <p class="lever">1 · Не теряем заказы</p>
     <div class="grid two">
 
       <div class="card rev">
@@ -271,21 +327,61 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
       </div>
 
       <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/></svg>
-        <h3>Поднимает средний чек</h3>
-        <p>Подсказывает, сколько не хватает до бесплатной доставки. 25 ноября гость после подсказки добавил 2 Фахито — чек вырос с 1 725 до 2 485 р.</p>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/></svg>
+        <h3>Не теряет гостя на паузе</h3>
+        <p>Кухня не справляется и приём встал на паузу — Амина запомнит гостя и сама напишет ему, как только приём снова откроется</p>
       </div>
 
       <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/></svg>
-        <h3>Возвращает гостя, который не успел</h3>
-        <p>Гость написал, когда вы закрыты, — Амина сама напишет ему, как только вы откроетесь, и примет заказ</p>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <h3>Принимает заказ к открытию</h3>
+        <p>Гость написал ночью или до открытия — Амина не отпускает его, а принимает заказ, и он уходит на кухню, как только вы открылись</p>
+      </div>
+
+      <div class="card rev">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7z"/><path d="M4 12h3M17 12h3"/><path d="M12 4v3M12 17v3"/></svg>
+        <h3>Предлагает замену, когда блюда нет</h3>
+        <p>Блюдо кончилось — Амина не говорит сухое «нет в наличии», а предлагает похожее из того, что есть. Гость остаётся с заказом</p>
+      </div>
+
+    </div>
+
+    <p class="lever">2 · Растёт чек</p>
+    <div class="grid two">
+
+      <div class="card rev">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/></svg>
+        <h3>Подсказывает, сколько до бесплатной доставки</h3>
+        <p>Гость видит в чеке, сколько не хватает, — и может добрать. 25 ноября гость после подсказки добавил 2 Фахито — чек вырос с 1&nbsp;725 до 2&nbsp;485&nbsp;₽</p>
       </div>
 
       <div class="card rev">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
         <h3>Принимает добавку к заказу</h3>
-        <p>Гость вспомнил ещё что-то — Амина добавит к тому же заказу и скажет общую сумму</p>
+        <p>Гость вспомнил ещё что-то уже после оформления — Амина добавит к тому же заказу, скажет общую сумму, и курьер повезёт всё одним рейсом</p>
+      </div>
+
+      <div class="card rev">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.5 8h11"/></svg>
+        <h3>«К этому обычно берут»</h3>
+        <p>Одно ненавязчивое предложение к заказу: к бургеру — напиток, к остальному — гарнир или напиток. Без повторов и уговоров</p>
+      </div>
+
+    </div>
+
+    <p class="lever">3 · Гость возвращается</p>
+    <div class="grid two">
+
+      <div class="card rev">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg>
+        <h3>Заказать удобно — гость приходит снова</h3>
+        <p>Пишет коротко, как своему, и через минуту заказ в кассе. У Кясры каждый четвёртый гость за первые три недели уже вернулся за новым заказом</p>
+      </div>
+
+      <div class="card rev">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <h3>Сообщает, что заказ готов</h3>
+        <p>Кухня отметила заказ готовым в iiko — Амина сама пишет гостю «можно забирать». Гость не ждёт у стойки и не звонит уточнить</p>
       </div>
 
     </div>
@@ -295,9 +391,17 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
   <section>
     <p class="label">Как это выглядит у гостя</p>
     <span class="mock-tag">Макеты</span>
-    <div class="shots pack">
-
-      <figure class="shot">
+    <div class="demo">
+      <div class="dtabs" role="tablist">
+        <button type="button" class="on" data-i="0">По-чеченски</button>
+        <button type="button" class="" data-i="1">Заказ готов</button>
+        <button type="button" class="" data-i="2">Добор до бесплатной</button>
+        <button type="button" class="" data-i="3">Пауза приёма</button>
+        <button type="button" class="" data-i="4">Картинка</button>
+        <button type="button" class="" data-i="5">Постоянный гость</button>
+        <button type="button" class="" data-i="6">Точка на карте</button>
+      </div>
+      <figure class="shot dfig on">
         <div class="phone">
           <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
           <div class="chat">
@@ -315,8 +419,7 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
         </div>
         <figcaption>25 ноября. Гость пишет по-чеченски — Амина понимает и отвечает. <b>От первого сообщения до заказа в кассе — минута.</b></figcaption>
       </figure>
-
-      <figure class="shot">
+      <figure class="shot dfig">
         <div class="phone">
           <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
           <div class="chat">
@@ -332,8 +435,7 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
         </div>
         <figcaption>24 ноября. Кухня отметила заказ готовым в iiko — <b>Амина сама написала гостю.</b></figcaption>
       </figure>
-
-      <figure class="shot">
+      <figure class="shot dfig">
         <div class="phone">
           <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
           <div class="chat">
@@ -351,8 +453,7 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
         </div>
         <figcaption>25 ноября. Амина подсказала, сколько не хватает до бесплатной доставки. Через 15 минут гость дозаказал 2 Фахито — <b>чек вырос с 1 725 до 2 485 р.</b>, доставка стала бесплатной.</figcaption>
       </figure>
-
-      <figure class="shot">
+      <figure class="shot dfig">
         <div class="phone">
           <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
           <div class="chat">
@@ -373,8 +474,7 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
         </div>
         <figcaption>25 ноября. Приём был на паузе — гость не потерялся. Как только кассир снял паузу, Амина сама написала ему, и через две минуты заказ ушёл в кассу. <b>Дополнительная выручка — 780 р.</b></figcaption>
       </figure>
-
-      <figure class="shot">
+      <figure class="shot dfig">
         <div class="phone">
           <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
           <div class="chat">
@@ -384,8 +484,7 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
         </div>
         <figcaption>Гость присылает картинку — скрин из вашего статуса или меню. <b>Амина узнаёт блюдо и называет цену по меню.</b> Не узнала — спросит название.</figcaption>
       </figure>
-
-      <figure class="shot">
+      <figure class="shot dfig">
         <div class="phone">
           <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
           <div class="chat">
@@ -399,10 +498,9 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
             <div class="msg a">✨ ✅ Заказ № 459. Сумма 765 р. Можно забирать через 15–20 минут. Когда будет готов, я вам напишу.<span class="t">11:58</span></div>
           </div>
         </div>
-        <figcaption>26 ноября. Гости привыкают к Амине: пишут коротко, как своему, — и через минуту заказ в кассе. <b>73 из 284 гостей</b> за 3–26 ноября уже заказывали у Амины в разные дни.</figcaption>
+        <figcaption>26 ноября. Гости привыкают к Амине: пишут коротко, как своему, — и через минуту заказ в кассе. <b>Каждый четвёртый гость</b> за первые три недели уже вернулся за новым заказом.</figcaption>
       </figure>
-
-      <figure class="shot">
+      <figure class="shot dfig">
         <div class="phone">
           <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
           <div class="chat">
@@ -423,14 +521,13 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
         </div>
         <figcaption>26 ноября. Гость прислал <b>точку на карте вместо адреса</b> — Амина её считала и положила в заказ ссылку на Яндекс Карты, курьер едет прямо по ней. Длинный список из 7 позиций с просьбой «без болгарки» — разобран за минуту.</figcaption>
       </figure>
-
     </div>
-    <p class="proof-src">Макеты по перепискам Кясры, имя и номер гостя скрыты, чек сокращён для экрана. Последний — пример, как Амина работает с картинкой.</p>
+    <p class="proof-src">Макеты по перепискам Кясры, имя и номер гостя скрыты, чек сокращён для экрана. Вкладка «Картинка» — пример, как Амина работает с картинкой.</p>
   </section>
 
   <section>
     <p class="label">Что получает заведение</p>
-    <div class="grid">
+    <div class="grid feat">
 
       <div class="card">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
@@ -453,7 +550,7 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
       <div class="card">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18.5" cy="17.5" r="3.2"/><path d="M16.8 17.5l1.2 1.2 2-2.3"/></svg>
         <h3>Меню и стоп-лист из iiko</h3>
-        <p>Блюдо кончилось — Амина перестаёт его предлагать и подсказывает замену</p>
+        <p>Цены и наличие всегда как в вашей кассе — Амина не предложит то, что кончилось</p>
       </div>
 
       <div class="card">
@@ -513,57 +610,39 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
   </section>
 
   <section>
-    <p class="label">Отчёты владельцу — скоро</p>
-    <div class="grid">
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 20V11M12 20V5M17 20v-6"/></svg>
-        <h3>Сколько заказов приняла Амина</h3>
-        <p>И сколько всего гостей с ней переписывались</p>
+    <p class="label">Приложение управляющего</p>
+    <p style="margin:0 0 18px;font-size:17px;max-width:36em">Принять заказ — только половина дела. Управляющий каждый день видит, сколько заработала доставка, кто вернулся и где теряются гости.</p>
+    <div class="mgr">
+      <div class="app mapp">
+        <div class="top2"><b>Сегодня</b><span class="mock-tag" style="margin:0">Макет</span></div>
+        <div class="mrow">
+          <div><b>46</b>заказов</div>
+          <div><b>51 200 ₽</b>выручка</div>
+          <div><b>1 113 ₽</b>средний чек</div>
+        </div>
+        <div class="mret"><b>14 из 46</b> заказов — от гостей, которые уже заказывали раньше</div>
+        <div class="msec">Где теряем гостей</div>
+        <div class="row hot"><div class="l1"><span>Ушли после «нет в наличии»</span><span>3</span></div><div class="l2">Чаще всего спрашивали: Фахито, Софт Гриль</div></div>
+        <div class="row"><div class="l1"><span>Написали, когда вы были закрыты</span><span>5</span></div><div class="l2">Из них 2 так и не заказали</div></div>
+        <div class="msec">Последние заказы</div>
+        <div class="row"><div class="l1"><span>№ 460 · 1 665 ₽</span><span class="badge">доставка</span></div><div class="l2">Мексикано, Kasra Бургер, Крисби 3 шт…</div></div>
+        <div class="row"><div class="l1"><span>№ 459 · 765 ₽</span><span class="badge o">самовывоз</span></div><div class="l2">Мексикано, Фахито</div></div>
       </div>
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
-        <h3>О чём спрашивали и на что жаловались</h3>
-        <p>Что чаще всего хотели узнать, от чего отказывались, какие были жалобы</p>
-      </div>
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a6 6 0 00-3.5 10.9V17h7v-3.1A6 6 0 0012 3z"/><path d="M10 20h4"/></svg>
-        <h3>Рекомендации по контенту</h3>
-        <p>О чём чаще спрашивают гости — про это снять ролик. Что поправить в меню и ценах</p>
+      <div class="mside">
+        <div class="big72">
+          <p class="n">72</p>
+          <p>раза за месяц гость у первого заведения услышал «нет в наличии» — и половина этих гостей ушла без заказа.</p>
+          <p class="k">Пока этого не видно, эти деньги просто уходят. В приложении это видно каждый день — и Амина теперь сама предлагает замену.</p>
+        </div>
+        <ul class="mlist">
+          <li>Показатели дня: заказы, выручка, средний чек</li>
+          <li>Сколько гостей вернулось</li>
+          <li>Все заказы: блюда и способ получения</li>
+          <li>Где теряем гостей — Амина считает раз в день</li>
+        </ul>
       </div>
     </div>
-
-    <div class="shots" style="margin-top:14px">
-      <div class="os">
-        <div class="top2"><b>Отчёт за неделю</b><span class="mock-tag" style="margin:0">Макет</span></div>
-        <div class="cnt">
-          <div><b>118</b>заказов приняла Амина</div>
-          <div><b>152</b>разговора с гостями</div>
-          <div><b>3</b>жалобы</div>
-        </div>
-        <table class="roi">
-          <tr><th>О чём чаще спрашивали</th><th>Раз</th></tr>
-          <tr><td>Что внутри Софт Гриля и Софт Барбекю</td><td>31</td></tr>
-          <tr><td>Куда возите и сколько стоит доставка в сёла</td><td>24</td></tr>
-          <tr><td>Есть ли детское меню</td><td>9</td></tr>
-        </table>
-        <table class="roi">
-          <tr><th>Жалобы</th><th>Раз</th></tr>
-          <tr><td>Курьер приехал позже обещанного</td><td>2</td></tr>
-          <tr><td>Забыли соус в заказе</td><td>1</td></tr>
-        </table>
-      </div>
-      <div class="phone">
-        <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Амина · отчёт владельцу<span>понедельник, 9:00</span></div></div>
-        <div class="chat">
-          <div class="msg a">📈 Совет на неделю
-
-Гости чаще всего спрашивали, что внутри Софт Гриля и Софт Барбекю. Снимите короткий ролик, как их собирают, — и добавьте состав в меню.
-
-Ещё часто спрашивали доставку в сёла: напишите в статусе, куда возите и сколько стоит.<span class="t">9:00</span></div>
-        </div>
-      </div>
-    </div>
-    <p class="proof-src">Макет: цифры и совет — для примера, как будет выглядеть отчёт по вашему заведению.</p>
+    <p class="proof-src">Экран приложения — макет, цифры для примера. 72 случая — замер по перепискам первого заведения.</p>
   </section>
 
   <section>
@@ -595,7 +674,7 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
           <li><b>30 000&nbsp;₽</b><span>через месяц</span></li>
           <li><b>30 000&nbsp;₽</b><span>ещё через месяц</span></li>
         </ul>
-        <div class="alt"><b>Или рассрочка на 6 месяцев</b><span>по 15 000&nbsp;₽ в месяц, сумма та же</span></div>
+
       </div>
       <div class="pc">
         <p class="kind">Подписка, каждый месяц</p>
@@ -605,33 +684,12 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
           <li>Круглосуточное наблюдение</li>
           <li>Все доработки Агента</li>
         </ul>
+        <div class="alt"><b>Подписка — только после внедрения</b><span>Платить 12 000 ₽ в месяц вы начинаете, когда полностью оплатили внедрение. Пока идут три платежа за внедрение — подписки нет</span></div>
       </div>
     </div>
 
   </section>
 
-
-  <section>
-    <p class="label">Что это даст за год и за 5 лет</p>
-    <p style="margin:0 0 14px;font-size:17px;max-width:36em"><b>Если выручка вырастет хотя бы на 10%.</b> Бразильский сервис Goomer, где ИИ тоже принимает заказы ресторанов в WhatsApp, сообщает о росте выручки у своих клиентов на 24%. Возьмём с запасом вдвое меньше — 10%. Для заведения, которое получает через WhatsApp около 885 000 ₽ в месяц, это выглядит так:</p>
-    <div class="os">
-      <div class="cnt">
-        <div><b>≈88 500 ₽</b>доп. выручки в месяц</div>
-        <div><b>≈1,06 млн ₽</b>за год</div>
-        <div><b>≈5,3 млн ₽</b>за 5 лет</div>
-      </div>
-      <table class="roi">
-        <tr><th></th><th>Амина вместо 1 оператора</th><th>Амина вместо 2 операторов</th></tr>
-        <tr><td>Доп. выручка за год (+10%)</td><td>+1 062 000 ₽</td><td>+1 062 000 ₽</td></tr>
-        <tr><td>Зарплата операторов за год (30 000 ₽ в месяц каждому)</td><td>+360 000 ₽</td><td>+720 000 ₽</td></tr>
-        <tr><td>Внедрение и подписка за год</td><td>−234 000 ₽</td><td>−234 000 ₽</td></tr>
-        <tr class="tot"><td>Итог первого года</td><td>+1 188 000 ₽</td><td>+1 548 000 ₽</td></tr>
-        <tr class="tot"><td>Итог за 5 лет</td><td>+6 300 000 ₽</td><td>+8 100 000 ₽</td></tr>
-        <tr><td>Внедрение окупается</td><td><b>≈ за 25 дней</b></td><td><b>≈ за 20 дней</b></td></tr>
-      </table>
-    </div>
-    <p class="proof-src">10% — наше допущение с запасом, а не замер. 24% — цифра, которую называет сама компания Goomer (Бразилия). Похожая бразильская компания Brendi сообщает о росте продаж через свои каналы до 80% у отдельных ресторанов. Свою цифру «до и после Амины» по кассе Кясры покажем, как только закончим сравнение.</p>
-  </section>
 
   <section>
     <p class="label">Что нужно от вас для запуска</p>
@@ -653,9 +711,19 @@ footer .meta{font-size:14.5px;color:var(--muted);margin:0}
 
   <footer>
     <p class="promise">Мы обещаем только то, что можем обеспечить. И обеспечиваем то, что пообещали.</p>
-    <p class="meta">Даима · Сотрудник, который работает всегда · 2 декабря 2026</p>
+    <p class="meta">Даима · Сотрудник, который работает всегда · 9 декабря 2026</p>
   </footer>
 
 </div>
+<script>
+document.querySelectorAll('.demo').forEach(function(d){
+  var bs=d.querySelectorAll('.dtabs button'), fs=d.querySelectorAll('.dfig');
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.dataset.i;
+    bs.forEach(function(x,j){x.classList.toggle('on',j===i)});
+    fs.forEach(function(x,j){x.classList.toggle('on',j===i)});
+  })});
+});
+</script>
 </body>
 </html>
