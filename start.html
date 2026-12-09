@@ -1,729 +1,630 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FAFAF8">
 <title>Даима — тариф Старт</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAFAF8; --ink:#14181A; --mint:#18E08C; --muted:#6E7A74;
+  color-scheme:light only;
+  --bg:#FAFAF8; --ink:#14181A; --mint:#18E08C; --muted:#5C6862;
   --card:#FFFFFF; --line:rgba(20,24,26,.09);
   --h:'Unbounded','Golos Text',system-ui,sans-serif;
   --b:'Golos Text',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--ink); font-family:var(--b);
-  font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased;
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink)}
+body{font-family:var(--b);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+
+/* ——— лента слайдов ——— */
+.deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;
+  overflow-y:auto;overflow-x:hidden;display:flex;padding:64px 22px 92px}
+.in{margin:auto;width:100%;max-width:980px}
+.two{display:grid;grid-template-columns:1fr minmax(0,380px);gap:48px;align-items:center}
+@media(max-width:820px){.two{grid-template-columns:1fr;gap:22px}}
+
+/* ——— верх и низ ——— */
+.bar{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(20,24,26,.07);z-index:5}
+.bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .3s}
+.brand{position:fixed;top:18px;left:22px;display:flex;align-items:center;gap:10px;z-index:5;
+  font-family:var(--h);font-weight:700;font-size:16px}
+.nav{position:fixed;bottom:22px;right:22px;display:flex;align-items:center;gap:10px;z-index:5}
+.nav button{width:48px;height:48px;border-radius:99px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav button.nx{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav button:disabled{opacity:.3;cursor:default}
+.cnt{position:fixed;bottom:36px;left:22px;font-size:14px;color:var(--muted);z-index:5}
+
+/* ——— текст ——— */
+.kick{font-family:var(--h);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+h1,h2{font-family:var(--h);font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0 0 18px}
+h1{font-size:clamp(32px,7.5vw,62px)}
+h2{font-size:clamp(28px,6vw,48px)}
+h1 em,h2 em{font-style:normal;background:linear-gradient(transparent 76%,var(--mint) 76%)}
+.lead{font-size:clamp(18px,2.4vw,22px);margin:0 0 10px;max-width:30em}
+.small{font-size:16px;color:var(--muted);margin:0}
+.hint{margin-top:34px;display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.hint b{display:inline-block;width:38px;height:38px;border-radius:99px;background:var(--mint);
+  text-align:center;line-height:38px;font-size:18px;color:var(--ink);animation:nudge 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+
+.pts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.pts li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:17.5px}
+.pts li .ic{width:34px;height:34px;border-radius:99px;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.pts li b{display:block;font-weight:600}
+.pts li span{color:var(--muted);font-size:15.5px}
+
+.ex{display:grid;grid-template-columns:1fr minmax(0,380px);gap:48px;align-items:center}
+.cap{font-family:var(--h);font-weight:600;font-size:clamp(20px,3.2vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0}
+@media(max-width:820px){.ex{grid-template-columns:1fr;gap:14px}.ex .kick{margin-bottom:8px}}
+@media(max-width:820px){
+  .slide{padding:54px 18px 84px}
+  .num{padding:13px 16px}.num .n{font-size:19px;margin-bottom:4px}.num p{font-size:14px}
+  .th{padding:16px 18px}.th .i{margin-bottom:8px;width:30px;height:30px}
+  .need li{padding:11px 16px}
+  .pts li{font-size:16.5px}
 }
-.wrap{max-width:900px;margin:0 auto;padding:40px 24px 72px}
+@media(max-width:820px){
+  h2{margin-bottom:14px}
+  .nums{gap:8px}
+  .three{gap:8px}
+  .th{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start}
+  .th .i{grid-row:span 2;margin:0}
+  .th b{font-size:16.5px;margin-bottom:2px}
+  .th span{font-size:14.5px}
+  .term{margin-top:14px;padding:12px 18px}.term b{font-size:24px}
+  .src{margin-top:10px}
+}
+.three.duo{grid-template-columns:repeat(2,1fr)}
+.term b{white-space:nowrap}
+@media(max-width:820px){
+  .three.duo{grid-template-columns:1fr}
+  .three.duo .th{display:block}
+  .need{gap:8px}.need li{padding:10px 16px}
+}
+/* ——— цифры ——— */
+.nums{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:8px}
+@media(max-width:820px){.nums{grid-template-columns:1fr}}
+.num{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.num .n{font-family:var(--h);font-weight:700;font-size:clamp(24px,3.4vw,30px);letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
+.num p{margin:0;font-size:15.5px;color:var(--muted)}
 
-/* ——— шапка ——— */
-.top{display:flex;align-items:center;gap:14px;margin-bottom:56px}
-.top .name{font-family:var(--h);font-weight:700;font-size:22px;letter-spacing:-.01em}
-.top .tag{font-size:15px;color:var(--muted)}
-@media(max-width:560px){.top .tag{display:none}}
+.three{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:10px}
+@media(max-width:820px){.three{grid-template-columns:1fr}}
+.th{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.th .i{font-family:var(--h);font-weight:700;font-size:15px;width:36px;height:36px;border-radius:99px;background:var(--mint);
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.th b{display:block;font-family:var(--h);font-weight:600;font-size:18px;margin-bottom:6px;letter-spacing:-.01em}
+.th span{color:var(--muted);font-size:15.5px}
 
-h1{font-family:var(--h);font-weight:700;font-size:clamp(34px,7vw,56px);line-height:1.05;
-   letter-spacing:-.025em;margin:0 0 18px}
-h1 em{font-style:normal;background:linear-gradient(transparent 78%,var(--mint) 78%)}
-.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink);margin:0 0 12px;max-width:31em;line-height:1.45}
-.sub{font-size:16px;color:var(--muted);margin:0}
-.bar{width:88px;height:8px;background:var(--mint);margin:26px 0 0}
-
-/* ——— секции ——— */
-section{margin-top:64px}
-.label{font-family:var(--h);font-weight:600;font-size:13px;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--muted);margin:0 0 22px;display:flex;align-items:center;gap:12px}
-.label::after{content:"";flex:1;height:1px;background:var(--line)}
-
-.grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
-.grid.two{grid-template-columns:repeat(2,1fr)}
-@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.grid,.grid.two{grid-template-columns:1fr}}
-
-.lever{font-family:var(--h);font-weight:600;font-size:18px;letter-spacing:-.01em;margin:30px 0 14px}
-.lever:first-of-type{margin-top:0}
-.label+.lever{margin-top:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.card.rev{border-color:rgba(24,224,140,.55)}
-.soon{margin-top:14px;background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:22px 24px}
-.soon .h{font-family:var(--h);font-weight:600;font-size:14px;letter-spacing:.04em;margin:0 0 14px;color:var(--muted);text-transform:uppercase}
-.soon ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.soon li{position:relative;padding-left:22px;font-size:15.5px;color:var(--ink)}
-.soon li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:99px;border:2px solid var(--mint)}
-.card svg{display:block;margin-bottom:16px}
-.card h3{font-family:var(--h);font-weight:600;font-size:17px;line-height:1.25;
-  letter-spacing:-.01em;margin:0 0 8px}
-.card p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.45}
-
-
-/* ——— пруфы ——— */
-.proof-src{margin:14px 0 0;font-size:14px;color:#5C6862}
-.stats{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
-@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:420px){.stats{grid-template-columns:1fr}}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px}
-.stat .n{font-family:var(--h);font-weight:700;font-size:34px;line-height:1;letter-spacing:-.03em;margin:0 0 10px}
-.stat .n small{font-size:18px;margin-left:2px}
-.stat p{margin:0;font-size:15px;color:#4B5651;line-height:1.4}
-.stat .dot{display:inline-block;width:10px;height:10px;border-radius:99px;background:var(--mint);margin-right:8px;vertical-align:2px}
-
-.days{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 16px}
-.days .h{font-family:var(--h);font-weight:600;font-size:15px;margin:0 0 4px}
-.days .s{font-size:14px;color:#5C6862;margin:0 0 16px}
-.bars{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;align-items:end;height:130px}
-.bars div{background:#EEF1EC;border-radius:5px 5px 0 0;position:relative;height:100%;display:flex;align-items:flex-end}
-.bars i{display:block;width:100%;background:var(--mint);border-radius:5px 5px 0 0}
-.blab{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin-top:6px;font-size:11.5px;color:#5C6862;text-align:center}
-@media(max-width:480px){.blab span:nth-child(even){visibility:hidden}}
-
-.shots{display:grid;gap:14px;grid-template-columns:1fr 1fr;align-items:start}
-@media(max-width:700px){.shots{grid-template-columns:1fr}}
-.shots.pack{display:block;columns:2;column-gap:14px}
-.shots.pack>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 14px;display:inline-block;width:100%}
-@media(max-width:700px){.shots.pack{columns:1}}
-.shot{margin:0}
-.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.dtabs button{font-family:var(--b);font-size:14.5px;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.dtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.dfig{display:none;grid-template-columns:minmax(0,400px) 1fr;gap:32px;align-items:center}
-.dfig.on{display:grid}
-.dfig figcaption{font-size:19px;line-height:1.5;margin:0}
-@media(max-width:700px){.dfig{grid-template-columns:1fr;gap:4px}.dfig figcaption{font-size:16px;margin-top:12px}}
-@media print{.dtabs{display:none}.dfig{display:grid;margin-bottom:20px}}
-.phone{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#ECEFE9}
-.phone .bar2{display:flex;align-items:center;gap:10px;background:var(--card);padding:12px 14px;border-bottom:1px solid var(--line)}
-.phone .av{width:34px;height:34px;border-radius:99px;background:var(--mint);flex:none;display:flex;align-items:center;justify-content:center}
-.phone .who{font-weight:600;font-size:15px;line-height:1.2}
-.phone .who span{display:block;font-weight:400;font-size:12.5px;color:#5C6862}
-.chat{padding:14px 12px 16px;display:flex;flex-direction:column;gap:7px}
-.msg{max-width:86%;padding:8px 11px 6px;border-radius:14px;font-size:14.5px;line-height:1.38;white-space:pre-line}
-.msg .t{display:block;text-align:right;font-size:11px;color:#5C6862;margin-top:2px}
+/* ——— переписка ——— */
+.phone{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#ECEFE9;width:100%;max-width:380px;justify-self:center}
+.phone .top{display:flex;align-items:center;gap:10px;background:var(--card);padding:11px 14px;border-bottom:1px solid var(--line)}
+.phone .av{width:30px;height:30px;border-radius:99px;background:var(--mint);flex:none;display:flex;align-items:center;justify-content:center}
+.phone .who{font-weight:600;font-size:14.5px;line-height:1.2}
+.phone .who span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.chat{padding:12px 11px 14px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:86%;padding:7px 10px 5px;border-radius:13px;font-size:14px;line-height:1.36;white-space:pre-line}
+.msg .t{display:block;text-align:right;font-size:10.5px;color:var(--muted);margin-top:1px}
 .g{align-self:flex-end;background:var(--mint);border-bottom-right-radius:4px}
-.g .t{color:#14181A;opacity:.65}
+.g .t{color:#14181A;opacity:.6}
 .a{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
-.chk{font-family:var(--b);background:#F4F6F2;border-radius:8px;padding:6px 8px;margin:4px 0;font-size:13.5px}
-.shot figcaption{font-size:15.5px;color:var(--ink);margin-top:12px;line-height:1.5}
-.shot figcaption b{font-weight:600;background:linear-gradient(transparent 76%,rgba(24,224,140,.6) 76%)}
+.chk{background:#F4F6F2;border-radius:8px;padding:5px 8px;margin:4px 0;font-size:13px;line-height:1.4}
+.chk .hl{display:block;margin-top:3px;background:var(--mint);border-radius:5px;padding:2px 6px;font-weight:600}
+.pic{width:150px;height:84px;border-radius:9px;background:#F4F6F2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin-bottom:4px;font-size:12px}
+.pic b{font-family:var(--h);font-size:12px;background:#fff;border-radius:6px;padding:2px 8px}
+.gap{align-self:center;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.7);border-radius:99px;padding:2px 10px}
 
-.need{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.need li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px 16px 46px;position:relative;font-size:16px}
-.need li::before{content:"";position:absolute;left:20px;top:23px;width:10px;height:10px;border-radius:99px;background:var(--mint)}
-.need li span{display:block;font-size:14.5px;color:#4B5651;margin-top:2px}
+/* ——— кухня ——— */
+.kt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px 14px;width:100%;max-width:360px;justify-self:center}
+.kt .kh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1.5px dashed var(--line);margin-bottom:6px}
+.kt .kh b{font-family:var(--h);font-size:22px}
+.kt .kh span{font-size:13px;color:var(--muted)}
+.kt .ki{display:flex;justify-content:space-between;font-weight:600;font-size:16px;padding:8px 0 2px}
+.kt .kc{font-size:14.5px;background:#F4F6F2;border-left:3px solid var(--mint);border-radius:4px;padding:5px 9px;margin:3px 0 4px}
 
-
-/* ——— макеты ——— */
-.mock-tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4B5651;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:0 0 12px}
-.pic{width:170px;height:120px;border-radius:10px;background:#F4F6F2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;font-size:12px;color:#14181A}
-.pic b{font-family:var(--h);font-size:13px;background:#fff;border-radius:6px;padding:2px 8px}
-.app{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);max-width:420px}
-.app .top2{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-.app .top2 b{font-family:var(--h);font-size:15px}
-.app .tabs{display:flex;gap:6px;padding:12px 16px 4px}
-.app .tabs span{font-size:13.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
-.app .tabs span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.app .row{padding:12px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
-.app .row .l1{display:flex;justify-content:space-between;font-weight:600}
-.app .row .l2{color:#4B5651;font-size:13.5px;margin-top:2px}
-.app .row.hot{background:#F4F6F2}
-.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--mint);color:var(--ink)}
-.badge.o{background:#fff;border:1px solid var(--ink)}
-.app .pause{margin:14px 16px 16px;border:1.5px solid var(--ink);border-radius:12px;text-align:center;padding:11px;font-weight:600;font-size:15px}
-.os{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
-.os .top2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line)}
-.os .top2 b{font-family:var(--h);font-size:15px}
-.os .cnt{display:flex;gap:18px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line)}
-.os .cnt div{font-size:13.5px;color:#4B5651}
-.os .cnt b{display:block;font-family:var(--h);font-size:26px;color:var(--ink);line-height:1.1}
-.os table{width:100%;border-collapse:collapse;font-size:14px}
-.os th{text-align:left;font-weight:500;color:#5C6862;font-size:12.5px;padding:10px 18px 6px}
-.os td{padding:10px 18px;border-top:1px solid var(--line);vertical-align:top}
-@media(max-width:560px){.os .hide{display:none}}
-.kt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 12px;max-width:340px}
-.kt .kh{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1.5px dashed var(--line);margin-bottom:6px}
-.kt .kh b{font-family:var(--h);font-size:20px}
-.kt .kh span{font-size:13px;color:#4B5651}
-.kt .ki{display:flex;justify-content:space-between;font-weight:600;font-size:15.5px;padding:7px 0 2px}
-.kt .kc{font-size:14px;color:#14181A;background:#F4F6F2;border-left:3px solid var(--mint);border-radius:4px;padding:5px 9px;margin:2px 0 4px}
-.os table.roi+table.roi{border-top:6px solid #F4F6F2}
-.os table.roi td:not(:first-child),.os table.roi th:not(:first-child){text-align:right;white-space:nowrap}
-.os table.roi tr.tot td{font-family:var(--h);font-weight:600;font-size:15px}
-@media(max-width:560px){.os table.roi td,.os table.roi th{padding:9px 10px;font-size:13px}.os table.roi tr.tot td{font-size:13.5px}}
-.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
-.st.ok{background:var(--mint);border-color:var(--mint)}
-.st.w{border-color:var(--ink)}
-
-.mgr{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;align-items:start}
-@media(max-width:760px){.mgr{grid-template-columns:1fr}}
-.mapp{max-width:none}
-.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
-.mrow div{font-size:12.5px;color:#4B5651}
-.mrow b{display:block;font-family:var(--h);font-size:19px;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px;white-space:nowrap}
-.mret{margin:0 16px 8px;background:var(--mint);border-radius:12px;padding:10px 12px;font-size:14px}
-.mret b{font-family:var(--h)}
-.msec{padding:16px 16px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4B5651;font-weight:600}
-.big72{background:var(--ink);color:#fff;border-radius:22px;padding:28px}
-.big72 .n{font-family:var(--h);font-weight:800;font-size:72px;line-height:1;letter-spacing:-.04em;margin:0 0 12px;color:var(--mint)}
-.big72 p{margin:0 0 12px;font-size:17px;line-height:1.45}
-.big72 .k{color:rgba(255,255,255,.72);font-size:15.5px;margin:0}
-.mlist{margin:14px 0 0;padding:20px 22px;list-style:none;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px}
-.mlist li{position:relative;padding-left:21px;font-size:15.5px}
-.mlist li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:99px;background:var(--mint)}
-
-@media(max-width:560px){
-  .grid.feat{grid-template-columns:1fr 1fr;gap:10px}
-  .grid.feat .card{padding:16px 14px}
-  .grid.feat .card svg{width:22px;height:22px;margin-bottom:10px}
-  .grid.feat .card h3{font-size:14.5px;margin:0}
-  .grid.feat .card p{display:none}
-}
-/* ——— плитки выгоды ——— */
-.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px}
-.tile .big{font-family:var(--h);font-weight:700;font-size:40px;line-height:1;
-  letter-spacing:-.03em;color:var(--ink);margin:0 0 14px}
-.tile h3{font-family:var(--h);font-weight:600;font-size:16px;margin:0 0 8px;letter-spacing:-.01em}
-.tile p{margin:0;color:var(--muted);font-size:15.5px}
+/* ——— приложение управляющего ——— */
+.app{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);width:100%;max-width:380px;justify-self:center}
+.app .hd{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.app .hd b{font-family:var(--h);font-size:15px}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:14px 16px}
+.mrow div{font-size:12px;color:var(--muted)}
+.mrow b{display:block;font-family:var(--h);font-size:17px;color:var(--ink);white-space:nowrap}
+.mret{margin:0 16px 6px;background:var(--mint);border-radius:11px;padding:9px 11px;font-size:13.5px}
+.msec{padding:12px 16px 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row{padding:10px 16px;border-top:1px solid var(--line);font-size:14px}
+.row .l1{display:flex;justify-content:space-between;font-weight:600}
+.row .l2{color:var(--muted);font-size:13px;margin-top:1px}
+.row.hot{background:#F4F6F2}
+.big72{display:flex;gap:16px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;margin-top:20px;max-width:30em}
+.big72 .n{font-family:var(--h);font-weight:800;font-size:46px;line-height:1;color:var(--mint);letter-spacing:-.04em}
+.big72 p{margin:0;font-size:15px;line-height:1.4}
 
 /* ——— цена ——— */
-.price{display:grid;gap:14px;grid-template-columns:1fr 1fr;align-items:start}
-@media(max-width:620px){.price{grid-template-columns:1fr}}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.price{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:6px}
+@media(max-width:720px){.price{grid-template-columns:1fr}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;position:relative;overflow:hidden}
 .pc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--mint)}
-.pc .kind{font-size:14px;color:var(--muted);margin:0 0 18px;letter-spacing:.02em}
-.pc .was{font-family:var(--h);font-weight:600;font-size:19px;color:var(--muted);
-  text-decoration:line-through;text-decoration-thickness:2px;margin:0 0 4px}
-.pc .now{font-family:var(--h);font-weight:700;font-size:clamp(36px,6vw,48px);line-height:1.05;
-  letter-spacing:-.03em;margin:0}
-.pc .per{font-family:var(--h);font-weight:600;font-size:18px;color:var(--ink);margin-left:2px}
-.pc .off{display:inline-block;margin-top:16px;background:var(--mint);color:var(--ink);
-  font-family:var(--h);font-weight:700;font-size:13px;letter-spacing:.04em;
-  padding:7px 13px;border-radius:999px}
-.note{margin:14px 0 0;font-size:14.5px;color:var(--muted)}
-.pc .total{font-family:var(--h);font-weight:600;font-size:16px;color:var(--muted);margin:0 0 20px}
-.pc .plan{font-size:14px;color:var(--muted);letter-spacing:.02em;margin:0 0 14px}
-.pc .alt{margin:22px 0 0;background:var(--mint);border-radius:16px;padding:16px 18px}
-.pc .alt b{display:block;font-family:var(--h);font-weight:700;font-size:21px;letter-spacing:-.02em;margin-bottom:3px}
-.pc .alt span{font-size:15px}
-.pc .pay3{margin:0;padding:0;list-style:none;display:grid;gap:15px}
-.pc .pay3 li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
-.pc .pay3 b{font-family:var(--h);font-weight:700;font-size:30px;letter-spacing:-.02em;white-space:nowrap}
-.pc .pay3 span{font-size:15px;color:var(--muted)}
-@media(max-width:560px){.pc .pay3 li{grid-template-columns:1fr;gap:2px}.pc .pay3 b{font-size:26px}}
-.pc .pay{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px}
-.pc .pay li{position:relative;padding-left:21px;font-size:15.5px;color:var(--ink)}
-.pc .pay li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:99px;background:var(--mint)}
+.pc .k{font-size:14px;color:var(--muted);margin:0 0 8px}
+.pc .v{font-family:var(--h);font-weight:700;font-size:clamp(30px,5vw,40px);letter-spacing:-.03em;line-height:1.05;margin:0 0 10px}
+.pc .v small{font-size:17px}
+.pc p{margin:0;font-size:15.5px}
+.pc .note{margin-top:12px;background:var(--mint);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:500}
 
-.incl{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;
-  padding:28px;display:grid;gap:26px;grid-template-columns:auto 1px auto 1px 1fr;align-items:center}
-@media(max-width:760px){.incl{grid-template-columns:1fr;gap:20px}}
-.incl .n{font-family:var(--h);font-weight:700;font-size:38px;line-height:1;letter-spacing:-.03em}
-.incl .u{font-size:15px;color:var(--muted);margin-top:6px}
-.incl .sep{width:1px;align-self:stretch;background:var(--line)}
-@media(max-width:760px){.incl .sep{width:100%;height:1px;align-self:auto}}
-.incl p{margin:0;font-size:15.5px;color:var(--muted)}
+.need{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:720px){.need{grid-template-columns:1fr}}
+.need li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:16px;font-weight:600}
+.need li span{display:block;font-weight:400;font-size:14.5px;color:var(--muted);margin-top:2px}
+.term{display:inline-flex;align-items:baseline;gap:14px;margin-top:20px;background:var(--ink);color:#fff;border-radius:18px;padding:16px 22px}
+.term b{font-family:var(--h);font-size:30px;color:var(--mint)}
 
-/* ——— срок и оплата ——— */
-.steps{display:grid;gap:12px}
-.step{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:18px;
-  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 26px}
-.step .pct{font-family:var(--h);font-weight:700;font-size:28px;letter-spacing:-.02em}
-.step .txt{font-size:16px}
-.step .sum{font-family:var(--h);font-weight:700;font-size:24px;letter-spacing:-.02em;white-space:nowrap}
-.step .track{grid-column:1/-1;height:6px;background:rgba(20,24,26,.07);border-radius:99px;overflow:hidden}
-.step .fill{height:100%;background:var(--mint)}
-@media(max-width:560px){
-  .step{grid-template-columns:70px 1fr;gap:10px 16px}
-  .step .sum{grid-column:2;font-size:21px}
+.src{margin:14px 0 0;font-size:13px;color:var(--muted)}
+
+@media(max-width:820px){
+  .slide{padding:58px 18px 96px}
+  .brand{top:14px;left:18px;font-size:15px}
 }
+@media(max-width:820px){
+  .num{padding:13px 16px}.num .n{font-size:19px;margin-bottom:4px}.num p{font-size:14px}
+  .th{padding:14px 16px}
+  .pts li{font-size:16.5px}
+  .need li{padding:10px 16px}
+}
+.phone .top .tag{margin-left:auto}
+.min{display:inline-flex;align-items:center;gap:12px;margin-top:6px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px}
+.min b{font-family:var(--h);font-size:22px;color:var(--mint);white-space:nowrap}
+.min span{font-size:14.5px;line-height:1.3}
+.sd{display:grid;gap:10px;margin-top:8px}
+.sdr{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;align-items:center}
+.sdr b{font-weight:600;font-size:16.5px}
+.sdr div:last-child{color:var(--muted);font-size:15.5px;position:relative;padding-left:26px}
+.sdr div:last-child::before{content:"→";position:absolute;left:0;color:var(--ink);font-weight:600}
+.pay3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.p3{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+.p3::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--mint)}
+.p3 b{display:block;font-family:var(--h);font-size:clamp(24px,3.4vw,30px);letter-spacing:-.02em;margin-bottom:4px}
+.p3 span{color:var(--muted);font-size:15.5px}
+.note2{margin-top:16px;background:var(--mint);border-radius:16px;padding:16px 20px;font-size:17px;font-weight:500;max-width:32em}
+@media(max-width:820px){
+  .sdr{grid-template-columns:1fr;gap:4px;padding:12px 16px}
+  .sdr b{font-size:15.5px}.sdr div:last-child{font-size:14.5px}
+  .pay3{grid-template-columns:1fr;gap:8px}.p3{padding:14px 18px}
+  .two .lead{font-size:16.5px}
+  .two{gap:16px}
+  .min{padding:8px 14px}.min b{font-size:19px}
+}
+@media(max-width:820px){
+  .slide{padding:52px 16px 80px}
+  .two h2{font-size:24px;margin-bottom:8px}
+  .two .kick{margin-bottom:8px}
+  .two .lead{font-size:15px;line-height:1.4;margin-bottom:0}
+  .two .small{font-size:14px}
+  .mh{display:none}
+  .phone .top{padding:8px 12px}.phone .av{width:24px;height:24px}
+  .chat{padding:9px 9px 10px;gap:5px}
+  .msg{font-size:13px;padding:6px 9px 4px}
+  .chk{font-size:12px;padding:4px 7px;margin:3px 0}
+  .pic{width:120px;height:66px}
+  .app .mrow{padding:10px 14px}.row{padding:8px 14px}
+  .big72{margin-top:12px;padding:12px 14px}.big72 .n{font-size:38px}.big72 p{font-size:14px}
+}
+.slide.dark{background:var(--ink);color:#fff}
+.slide.dark .kick{color:rgba(255,255,255,.6)}
+.slide.dark h2 em{background:none;color:var(--mint)}
+.slide.dark .lead{color:rgba(255,255,255,.8)}
+.huge{font-family:var(--h);font-weight:800;font-size:clamp(110px,24vw,220px);line-height:.9;letter-spacing:-.05em;color:var(--mint);margin:0 0 14px}
+.vs{margin-top:6px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.vsh,.vsr{display:grid;grid-template-columns:1fr 1fr}
+.vsh span{padding:10px 18px;font-family:var(--h);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.vsh span:last-child{background:var(--mint);color:var(--ink)}
+.vsr span{padding:11px 18px;border-top:1px solid var(--line);font-size:15.5px}
+.vsr span:first-child{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(20,24,26,.25)}
+.vsr span:last-child{background:rgba(24,224,140,.1);font-weight:500}
+.dapp{background:#141818;color:#EEF1EC;border-radius:20px;padding:14px;width:100%;max-width:400px;justify-self:center;font-size:14px}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 12px}
+.dh b{font-family:var(--h);font-size:16px}
+.tag.dk{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.dg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dc{background:#1E2323;border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:10px 11px}
+.dc b{display:block;font-family:var(--h);font-size:17px;white-space:nowrap;letter-spacing:-.02em}
+.dc span{font-size:11.5px;color:rgba(255,255,255,.6)}
+.dbox{margin-top:8px;background:#1E2323;border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:11px 13px}
+.dt{font-family:var(--h);font-weight:600;font-size:13.5px;margin:0 0 6px}
+.dl{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:13px;color:rgba(255,255,255,.75)}
+.dl b{font-family:var(--h);color:#fff;font-size:16px}
+.dl small{font-size:12px;color:rgba(255,255,255,.55)}
+.dbig{font-family:var(--h);font-size:22px;color:var(--mint);margin-right:4px}
+.dtabs2{display:flex;gap:6px;padding:0 0 10px;flex-wrap:wrap}
+.dtabs2 span{font-size:12.5px;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.15)}
+.dtabs2 span.on{background:var(--mint);color:var(--ink);border-color:var(--mint);font-weight:600}
+.drow{background:#1E2323;border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:11px 13px;margin-bottom:8px}
+.drow .l1{display:flex;justify-content:space-between;font-weight:600;font-size:14.5px}
+.drow .l2{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:3px}
+.bd{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--mint);color:var(--ink)}
+.bd.o{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
+.dpause{margin-top:4px;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;text-align:center;padding:11px;font-weight:600}
+.adv{display:grid;grid-template-columns:34px 1fr;gap:10px;background:#1E2323;border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:11px 12px;margin-bottom:8px}
+.adv .ai{width:34px;height:34px;border-radius:10px;background:rgba(24,224,140,.15);display:flex;align-items:center;justify-content:center}
+.adv b{display:block;font-size:14px;margin-bottom:2px}
+.adv span{font-size:12.5px;color:rgba(255,255,255,.65)}
+@media(max-width:820px){
+  .vsh span,.vsr span{padding:8px 11px;font-size:13.5px}
+  .vsh span{font-size:11px}
+  .dapp{padding:11px}
+  .dc{padding:8px 9px}.dc b{font-size:15px}
+  .sdr div:last-child{font-size:14px}
+}
+body.ondark .brand,body.ondark .cnt{color:#fff}
+body.ondark .nav button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
+body.ondark .nav button.nx{background:var(--mint);color:var(--ink);border-color:var(--mint)}
 
-.term{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;
-  display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
-.term .n{font-family:var(--h);font-weight:700;font-size:clamp(38px,6vw,52px);
-  line-height:1;letter-spacing:-.03em;color:var(--ink)}
-.term p{margin:0;color:var(--muted);font-size:16px;max-width:26em}
-
-/* ——— подвал ——— */
-footer{margin-top:72px;padding-top:30px;border-top:1px solid var(--line)}
-footer .promise{font-family:var(--h);font-weight:600;font-size:clamp(18px,2.6vw,23px);
-  line-height:1.35;letter-spacing:-.015em;margin:0 0 20px;max-width:24em}
-footer .meta{font-size:14.5px;color:var(--muted);margin:0}
-
+/* ——— дизайн ——— */
+.slide{background:radial-gradient(520px 380px at 100% 0%,rgba(24,224,140,.11),transparent 65%),radial-gradient(420px 320px at 0% 100%,rgba(24,224,140,.06),transparent 70%)}
+.slide.dark{background:radial-gradient(600px 420px at 100% 0%,rgba(24,224,140,.18),transparent 65%),var(--ink)}
+.slide.dark .num,.slide.dark .p3{background:#1E2323;border-color:rgba(255,255,255,.08)}
+.slide.dark .num p,.slide.dark .p3 span,.slide.dark .src{color:rgba(255,255,255,.65)}
+.slide.dark .num .n{color:#fff}
+.slide.dark .p3::before{background:var(--mint)}
+.slide.dark h2 em{background:none;color:var(--mint)}
+.slide.mint{background:radial-gradient(500px 400px at 100% 100%,rgba(255,255,255,.35),transparent 70%),var(--mint)}
+.slide.mint .lead{color:rgba(20,24,26,.75)}
+.dnum{font-family:var(--h);font-weight:800;font-size:clamp(130px,30vw,260px);line-height:.85;letter-spacing:-.06em;margin:0 0 10px;color:var(--ink)}
+body.onmint .nav button.nx{background:var(--ink)}
+body.onmint .brand circle{fill:#fff}
+/* обложка */
+.hero h1{font-size:clamp(30px,5.4vw,56px)}
+.heroviz{position:relative;justify-self:center;width:100%;max-width:340px;padding:20px 0}
+.fb{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 13px;box-shadow:0 10px 30px rgba(20,24,26,.12);line-height:1.15}
+.fb b{display:block;font-family:var(--h);font-size:18px;letter-spacing:-.02em}
+.fb span{font-size:12px;color:var(--muted)}
+.heroviz{padding:46px 0 40px}.fb1{left:-96px;top:0}.fb2{right:-96px;top:44%}.fb3{left:-80px;bottom:0;background:var(--ink);color:#fff;border-color:var(--ink)}
+.fb3 b{color:var(--mint)}.fb3 span{color:rgba(255,255,255,.7)}
+.chips{display:none;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px}
+.chips b{font-family:var(--h);margin-right:4px}
+@media(max-width:820px){.heroviz{display:none}.chips{display:flex}}
+/* WhatsApp */
+.phone{background:#EFEAE2;box-shadow:0 18px 50px rgba(20,24,26,.14)}
+.phone .chat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23d8d0c4' stroke-width='1.2' opacity='.6'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M40 8l6 6m0-6l-6 6'/%3E%3Cpath d='M10 44q5-6 10 0'/%3E%3Crect x='38' y='38' width='9' height='9' rx='2'/%3E%3C/g%3E%3C/svg%3E")}
+.phone .top{background:#F0F2F5}
+.phone .who span{color:#25A56A}
+.g{background:#D9FDD3;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.a{box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.g .t{opacity:1;color:#667781}
+.tk{font-style:normal;color:#53BDEB;letter-spacing:-2px;margin-left:2px}
+.dapp{box-shadow:0 18px 50px rgba(20,24,26,.22)}
+.kt,.app{box-shadow:0 18px 50px rgba(20,24,26,.10)}
+/* движение */
+.js .anim{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.js .slide.on .anim{opacity:1;transform:none}
+.js .pop{opacity:0;transform:translateY(10px) scale(.98);transition:opacity .45s ease,transform .45s ease}
+.js .slide.on .pop{opacity:1;transform:none}
+.js .fb{opacity:0;transform:scale(.85);transition:opacity .5s ease,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.js .slide.on .fb{opacity:1;transform:none}
+.js .slide.on .fb1{transition-delay:1.6s}.js .slide.on .fb2{transition-delay:1.9s}.js .slide.on .fb3{transition-delay:2.2s}
+@media(prefers-reduced-motion:reduce){.js .anim,.js .pop,.js .fb{opacity:1!important;transform:none!important;transition:none!important}}
+@media print{.js .anim,.js .pop,.js .fb{opacity:1;transform:none}}
 @media print{
-  body{font-size:12pt}
-  .wrap{padding:0}
-  section{margin-top:28px;break-inside:avoid}
-  .card,.tile,.pc,.incl,.step,.term,.stat,.shot,.days{break-inside:avoid}
+  body{overflow:visible}
+  .deck{display:block;height:auto;overflow:visible}
+  .slide{height:auto;min-height:0;break-after:page;padding:40px 30px}
+  .bar,.nav,.cnt,.brand,.hint{display:none}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="top">
-    <svg width="44" height="44" viewBox="0 0 100 100" aria-label="Даима">
-      <circle cx="50" cy="50" r="50" fill="#18E08C"/>
-      <g transform="translate(25,38.2) scale(0.05)">
-        <path fill="#14181A" fill-rule="evenodd" d="M993 178 L971 107 L941 59 L904 26 L851 4 L783 2 L697 29 L610 79 L498 162 L397 86 L300 29 L215 2 L158 2 L94 26 L39 83 L9 156 L0 261 L15 338 L46 399 L94 445 L158 469 L215 469 L300 443 L410 377 L498 309 L581 373 L697 443 L783 469 L840 469 L904 445 L943 410 L963 382 L993 294 Z M592 235 L618 213 L645 195 L651 189 L660 184 L667 178 L704 154 L715 149 L719 145 L754 127 L759 127 L765 123 L770 123 L779 118 L796 116 L798 114 L822 114 L825 116 L831 116 L846 125 L862 143 L871 158 L871 162 L879 184 L879 191 L882 193 L882 206 L884 208 L884 263 L882 265 L882 279 L875 296 L875 303 L868 314 L868 318 L855 338 L846 346 L831 355 L825 355 L822 357 L796 357 L794 355 L779 353 L776 351 L759 346 L748 340 L743 340 L700 316 L654 285 L647 279 L618 259 L610 250 L599 243 L592 237 Z M112 235 L114 232 L114 206 L116 204 L118 182 L134 145 L154 123 L167 116 L173 116 L175 114 L200 114 L202 116 L211 116 L213 118 L219 118 L221 121 L232 123 L279 145 L346 189 L353 195 L399 228 L406 235 L406 237 L344 285 L298 316 L259 336 L254 340 L250 340 L232 349 L228 349 L219 353 L213 353 L211 355 L204 355 L202 357 L175 357 L154 349 L140 336 L127 314 L127 309 L123 303 L118 281 L116 279 L116 268 L114 265 L114 239 Z"/>
-      </g>
-    </svg>
-    <div>
-      <div class="name">Даима</div>
-      <div class="tag">ИИ-агенты для кафе и доставки</div>
-    </div>
-  </div>
-
-  <h1>Тариф <em>Старт</em></h1>
-  <p class="lede">Амина принимает заказы в WhatsApp и помогает вашей доставке расти: не терять гостей, поднимать чек и возвращать гостя снова.</p>
-  <p class="sub">Тариф «Старт» — для заведения с одной точкой</p>
-  <div class="bar"></div>
-
-  <section>
-    <p class="label">Первые результаты у Кясры</p>
-    <div class="stats">
-      <div class="stat">
-        <p class="n">Каждый 4-й</p>
-        <p><span class="dot"></span>гость вернулся и заказал снова: 73 гостя из 284 за первые три недели работы Амины</p>
-      </div>
-      <div class="stat">
-        <p class="n">+760<small> ₽</small></p>
-        <p><span class="dot"></span>к чеку: гость узнал, сколько не хватает до бесплатной доставки, и дозаказал — чек вырос с 1&nbsp;725 до 2&nbsp;485&nbsp;₽</p>
-      </div>
-      <div class="stat">
-        <p class="n">780<small> ₽</small></p>
-        <p><span class="dot"></span>заказ, который не потерялся: приём был на паузе, Амина сама написала гостю, как только кассир её снял</p>
-      </div>
-    </div>
-    <p class="proof-src">Замерено по перепискам и заказам Кясры, первого заведения с Аминой.</p>
-  </section>
-
-  <section>
-    <p class="label">Три способа, которыми Амина растит доставку</p>
-
-    <p class="lever">1 · Не теряем заказы</p>
-    <div class="grid two">
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-        <h3>Отвечает за секунды</h3>
-        <p>Человек не всегда у телефона: молитва, пересменка, вечерний завал. Гость, который не дождался, уходит к соседям</p>
-      </div>
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7.5" r="3"/><circle cx="17.5" cy="8.5" r="2.3"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 13.8c2.6.2 4.5 1.9 4.5 4.2"/></svg>
-        <h3>Отвечает всем сразу</h3>
-        <p>Хоть десять гостей одновременно — каждый получает ответ без очереди. Человек отвечает по одному, и в пик сообщения ждут</p>
-      </div>
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4H4a1 1 0 00-1 1v10a1 1 0 001 1h3v4l4.5-4H20a1 1 0 001-1V5a1 1 0 00-1-1z"/><path d="M7.5 9h9M7.5 12h5.5"/></svg>
-        <h3>Не теряет гостя на «сейчас уточню»</h3>
-        <p>Состав, цена, время доставки, зона — отвечает сразу и по вашему меню</p>
-      </div>
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/></svg>
-        <h3>Не теряет гостя на паузе</h3>
-        <p>Кухня не справляется и приём встал на паузу — Амина запомнит гостя и сама напишет ему, как только приём снова откроется</p>
-      </div>
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        <h3>Принимает заказ к открытию</h3>
-        <p>Гость написал ночью или до открытия — Амина не отпускает его, а принимает заказ, и он уходит на кухню, как только вы открылись</p>
-      </div>
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7z"/><path d="M4 12h3M17 12h3"/><path d="M12 4v3M12 17v3"/></svg>
-        <h3>Предлагает замену, когда блюда нет</h3>
-        <p>Блюдо кончилось — Амина не говорит сухое «нет в наличии», а предлагает похожее из того, что есть. Гость остаётся с заказом</p>
-      </div>
-
-    </div>
-
-    <p class="lever">2 · Растёт чек</p>
-    <div class="grid two">
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/></svg>
-        <h3>Подсказывает, сколько до бесплатной доставки</h3>
-        <p>Гость видит в чеке, сколько не хватает, — и может добрать. 25 ноября гость после подсказки добавил 2 Фахито — чек вырос с 1&nbsp;725 до 2&nbsp;485&nbsp;₽</p>
-      </div>
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-        <h3>Принимает добавку к заказу</h3>
-        <p>Гость вспомнил ещё что-то уже после оформления — Амина добавит к тому же заказу, скажет общую сумму, и курьер повезёт всё одним рейсом</p>
-      </div>
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.5 8h11"/></svg>
-        <h3>«К этому обычно берут»</h3>
-        <p>Одно ненавязчивое предложение к заказу: к бургеру — напиток, к остальному — гарнир или напиток. Без повторов и уговоров</p>
-      </div>
-
-    </div>
-
-    <p class="lever">3 · Гость возвращается</p>
-    <div class="grid two">
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg>
-        <h3>Заказать удобно — гость приходит снова</h3>
-        <p>Пишет коротко, как своему, и через минуту заказ в кассе. У Кясры каждый четвёртый гость за первые три недели уже вернулся за новым заказом</p>
-      </div>
-
-      <div class="card rev">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
-        <h3>Сообщает, что заказ готов</h3>
-        <p>Кухня отметила заказ готовым в iiko — Амина сама пишет гостю «можно забирать». Гость не ждёт у стойки и не звонит уточнить</p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <section>
-    <p class="label">Как это выглядит у гостя</p>
-    <span class="mock-tag">Макеты</span>
-    <div class="demo">
-      <div class="dtabs" role="tablist">
-        <button type="button" class="on" data-i="0">По-чеченски</button>
-        <button type="button" class="" data-i="1">Заказ готов</button>
-        <button type="button" class="" data-i="2">Добор до бесплатной</button>
-        <button type="button" class="" data-i="3">Пауза приёма</button>
-        <button type="button" class="" data-i="4">Картинка</button>
-        <button type="button" class="" data-i="5">Постоянный гость</button>
-        <button type="button" class="" data-i="6">Точка на карте</button>
-      </div>
-      <figure class="shot dfig on">
-        <div class="phone">
-          <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
-          <div class="chat">
-            <div class="msg g">Буьс дик хил
-Мексикано
-Крисби 6 шт
-Сырный и кислосладкий соус
-С доставкой в Герменчук<span class="t">21:29 ✓✓</span></div>
-            <div class="msg a">✨ Дела реза хуьлда! Куда доставить?<span class="t">21:30</span></div>
-            <div class="msg g">Герменчук восточная 24<span class="t">21:30 ✓✓</span></div>
-            <div class="msg a">✨ Записала.<div class="chk">Мексикано — 385 р.<br>Крисби 6 шт — 345 р.<br>Соус сырный — 45 р.<br>Соус кисло-сладкий — 45 р.<br>Доставка: Герменчук, Восточная 24<br><b>Сумма без доставки: 820 р.</b></div>Оформляю?<span class="t">21:30</span></div>
-            <div class="msg g">Да<span class="t">21:30 ✓✓</span></div>
-            <div class="msg a">✨ ✅ Заказ № 453. Сумма 820 р. — без учёта доставки. Конечную стоимость сообщит курьер<span class="t">21:30</span></div>
-          </div>
-        </div>
-        <figcaption>25 ноября. Гость пишет по-чеченски — Амина понимает и отвечает. <b>От первого сообщения до заказа в кассе — минута.</b></figcaption>
-      </figure>
-      <figure class="shot dfig">
-        <div class="phone">
-          <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
-          <div class="chat">
-            <div class="msg g">Софт чикен-1
-Софт гриль-1
-Фри маленький-2
-На вынос<span class="t">21:46 ✓✓</span></div>
-            <div class="msg a">✨ Записала.<div class="chk">Софт Чикен — 280 р.<br>Софт Гриль — 300 р.<br>Фри маленькая ×2 — 220 р.<br>Самовывоз<br><b>Сумма: 800 р.</b></div>Оформляю?<span class="t">21:46</span></div>
-            <div class="msg g">Да<span class="t">21:47 ✓✓</span></div>
-            <div class="msg a">✨ ✅ Заказ № 426. Сумма 800 р. Можно забирать через 15–20 минут. Когда будет готов, я вам напишу.<span class="t">21:47</span></div>
-            <div class="msg a">✨ ✅ Заказ № 426 готов — можно забирать.<span class="t">22:05</span></div>
-          </div>
-        </div>
-        <figcaption>24 ноября. Кухня отметила заказ готовым в iiko — <b>Амина сама написала гостю.</b></figcaption>
-      </figure>
-      <figure class="shot dfig">
-        <div class="phone">
-          <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
-          <div class="chat">
-            <div class="msg a">✨ Записала.<div class="chk">Шаурма Маленькая ×5 — 1 100 р.<br>Наггетсы 9 шт — 210 р.<br>Фри маленькая — 110 р.<br>Соус Томатный — 45 р.<br>Липтон 0.5 ×2 — 260 р.<br>Доставка: Шали, Кадырова 6<br><b>Сумма без доставки: 1 725 р.</b><br>🛵 До бесплатной доставки не хватает 275 р.</div>Оформляю?<span class="t">12:55</span></div>
-            <div class="msg g">Да<span class="t">12:55 ✓✓</span></div>
-            <div class="msg a">✨ ✅ Заказ № 439. Сумма 1 725 р.<span class="t">12:55</span></div>
-            <div class="msg g">Ещё хотим добавить<span class="t">13:09 ✓✓</span></div>
-            <div class="msg a">✨ Хорошо, ждём. Что хотите добавить к заказу № 439?<span class="t">13:10</span></div>
-            <div class="msg g">2 фахито<span class="t">13:10 ✓✓</span></div>
-            <div class="msg g">Сколько вместе скажите<span class="t">13:10 ✓✓</span></div>
-            <div class="msg a">✨ 2 фахито добавляются к заказу № 439. Вместе получается 2 485 ₽ без доставки. Оформить как в чеке?<span class="t">13:11</span></div>
-            <div class="msg g">Да<span class="t">13:11 ✓✓</span></div>
-            <div class="msg a">✨ ✅ Заказ № 440. Сумма 760 р. Доставка по Шали и Герменчуку бесплатная.<span class="t">13:11</span></div>
-          </div>
-        </div>
-        <figcaption>25 ноября. Амина подсказала, сколько не хватает до бесплатной доставки. Через 15 минут гость дозаказал 2 Фахито — <b>чек вырос с 1 725 до 2 485 р.</b>, доставка стала бесплатной.</figcaption>
-      </figure>
-      <figure class="shot dfig">
-        <div class="phone">
-          <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
-          <div class="chat">
-            <div class="msg g">Добрый день!
-Касра 1
-Унаги чиккен 1
-Кола баночная 1
-Доставка в пенсионный<span class="t">14:19 ✓✓</span></div>
-            <div class="msg a">✨ Записала.<div class="chk">Kasra Бургер — 315 р.<br>Унаги Чикен — 340 р.<br>Кинза (Кола) — 125 р.<br>Доставка: Шали, пенсионный<br><b>Сумма без доставки: 780 р.</b></div>Оформляю?<span class="t">14:21</span></div>
-            <div class="msg g">Да<span class="t">14:21 ✓✓</span></div>
-            <div class="msg a">✨ Приносим свои извинения: по техническим причинам мы временно не принимаем заказы. Мы напишем, как только начнём работать.<span class="t">14:21</span></div>
-            <div class="msg a">✨ Мы снова принимаем заказы. Ваш заказ ещё нужен?<span class="t">14:55</span></div>
-            <div class="msg g">Да<span class="t">14:56 ✓✓</span></div>
-            <div class="msg a">✨ Оформить заказ как в чеке?<span class="t">14:56</span></div>
-            <div class="msg g">Да<span class="t">14:57 ✓✓</span></div>
-            <div class="msg a">✨ ✅ Заказ № 445. Сумма 780 р. — без учёта доставки.<span class="t">14:57</span></div>
-          </div>
-        </div>
-        <figcaption>25 ноября. Приём был на паузе — гость не потерялся. Как только кассир снял паузу, Амина сама написала ему, и через две минуты заказ ушёл в кассу. <b>Дополнительная выручка — 780 р.</b></figcaption>
-      </figure>
-      <figure class="shot dfig">
-        <div class="phone">
-          <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
-          <div class="chat">
-            <div class="msg g"><div class="pic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.6" stroke-linecap="round"><path d="M4 11a8 5 0 0116 0z"/><path d="M3.5 14h17M4.5 17.5h15"/></svg><b>МЕКСИКАНО</b></div>Вот этот хочу<span class="t">20:14 ✓✓</span></div>
-            <div class="msg a">✨ Это Мексикано — 385 р. Добавить в заказ? Доставка, самовывоз или в зале?<span class="t">20:14</span></div>
-          </div>
-        </div>
-        <figcaption>Гость присылает картинку — скрин из вашего статуса или меню. <b>Амина узнаёт блюдо и называет цену по меню.</b> Не узнала — спросит название.</figcaption>
-      </figure>
-      <figure class="shot dfig">
-        <div class="phone">
-          <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
-          <div class="chat">
-            <div class="msg g">Де дик хил<span class="t">11:57 ✓✓</span></div>
-            <div class="msg g">Мексикано 1
-Фахито 1<span class="t">11:57 ✓✓</span></div>
-            <div class="msg g">Оформляйте<span class="t">11:57 ✓✓</span></div>
-            <div class="msg g">На вынос<span class="t">11:57 ✓✓</span></div>
-            <div class="msg a">✨ Дела реза хуьлда! Записала.<div class="chk">Мексикано — 385 р.<br>Фахито — 380 р.<br>Самовывоз<br><b>Сумма: 765 р.</b></div>Оформляю?<span class="t">11:58</span></div>
-            <div class="msg g">Да<span class="t">11:58 ✓✓</span></div>
-            <div class="msg a">✨ ✅ Заказ № 459. Сумма 765 р. Можно забирать через 15–20 минут. Когда будет готов, я вам напишу.<span class="t">11:58</span></div>
-          </div>
-        </div>
-        <figcaption>26 ноября. Гости привыкают к Амине: пишут коротко, как своему, — и через минуту заказ в кассе. <b>Каждый четвёртый гость</b> за первые три недели уже вернулся за новым заказом.</figcaption>
-      </figure>
-      <figure class="shot dfig">
-        <div class="phone">
-          <div class="bar2"><div class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#14181A"><circle cx="12" cy="12" r="5"/></svg></div><div class="who">Кясра · Амина<span>на связи</span></div></div>
-          <div class="chat">
-            <div class="msg g">1 мексикано без болгарки
-1 касра бургер
-1 деревенский
-3 шт криспи
-4 сырный соус
-1 мексикано соус
-3 кинза апельсиновый<span class="t">12:00 ✓✓</span></div>
-            <div class="msg g">Доставка йу хьун<span class="t">12:00 ✓✓</span></div>
-            <div class="msg g"><div class="pic"><svg width="30" height="30" viewBox="0 0 24 24" fill="#14181A"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><b>Точка на карте</b></div><span class="t">12:00 ✓✓</span></div>
-            <div class="msg g">Оплата наличка<span class="t">12:00 ✓✓</span></div>
-            <div class="msg a">✨ Записала.<div class="chk">Мексикано (без болгарки) — 385 р.<br>Kasra Бургер — 315 р.<br>Картофель по-деревенски — 160 р.<br>Крисби 3 шт — 185 р.<br>Соус Сырный ×4 — 180 р.<br>Соус Мексикано — 65 р.<br>Кинза (Апельсин) ×3 — 375 р.<br>Доставка: 📍 точка на карте<br><b>Сумма без доставки: 1 665 р.</b></div>Оформляю?<span class="t">12:00</span></div>
-            <div class="msg g">Да<span class="t">12:01 ✓✓</span></div>
-            <div class="msg a">✨ ✅ Заказ № 460. Сумма 1 665 р. — без учёта доставки.<span class="t">12:01</span></div>
-          </div>
-        </div>
-        <figcaption>26 ноября. Гость прислал <b>точку на карте вместо адреса</b> — Амина её считала и положила в заказ ссылку на Яндекс Карты, курьер едет прямо по ней. Длинный список из 7 позиций с просьбой «без болгарки» — разобран за минуту.</figcaption>
-      </figure>
-    </div>
-    <p class="proof-src">Макеты по перепискам Кясры, имя и номер гостя скрыты, чек сокращён для экрана. Вкладка «Картинка» — пример, как Амина работает с картинкой.</p>
-  </section>
-
-  <section>
-    <p class="label">Что получает заведение</p>
-    <div class="grid feat">
-
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        <h3>Работает 24/7</h3>
-        <p>Без выходных, обедов, молитв и пересменок. Закрыто — честно говорит гостю, когда откроетесь</p>
-      </div>
-
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.5 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.5-4-9s1.4-6.6 4-9z"/></svg>
-        <h3>Русский и чеченский</h3>
-        <p>Понимает, как пишут гости: коротко, с ошибками, по-чеченски. Отвечает на том же языке</p>
-      </div>
-
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></svg>
-        <h3>Понимает картинки</h3>
-        <p>Скрин из статуса или меню — узнаёт блюдо, называет цену и предлагает оформить</p>
-      </div>
-
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18.5" cy="17.5" r="3.2"/><path d="M16.8 17.5l1.2 1.2 2-2.3"/></svg>
-        <h3>Меню и стоп-лист из iiko</h3>
-        <p>Цены и наличие всегда как в вашей кассе — Амина не предложит то, что кончилось</p>
-      </div>
-
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h12"/><path d="M12 7l5 5-5 5"/><path d="M20 4v16"/></svg>
-        <h3>Заказ сразу в кассу</h3>
-        <p>Уходит прямо в iiko — кассиру не надо перебивать его руками</p>
-      </div>
-
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        <h3>Знает зоны доставки</h3>
-        <p>Куда возите, сколько стоит, от какой суммы бесплатно — скажет гостю сам</p>
-      </div>
-
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 9h4M19 7v4"/></svg>
-        <h3>Сложное — человеку</h3>
-        <p>Жалоба, просьба позвать живого, изменение оформленного заказа</p>
-      </div>
-
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 6.5h5M9.5 10h5M9.5 13.5h3"/><path d="M10.5 18.5h3"/></svg>
-        <h3>Приложение для кассира</h3>
-        <p>Новые заказы видно в одном окне. Кухня не справляется — кассир нажимает кнопку, и приём встаёт на паузу</p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <section>
-    <p class="label">Что видит кухня</p>
-    <p style="margin:0 0 14px;font-size:17px;max-width:36em">Заказ приходит в iiko и на кухню сразу. Просьба гостя стоит прямо под блюдом — повар не ищет её в переписке.</p>
-    <div class="shots">
-      <figure class="shot">
-        <div class="kt">
-          <div class="kh"><b>№ 451</b><span>доставка · 20:35</span></div>
-          <div class="ki"><span>Крисби Бургер</span><span>×1</span></div>
-          <div class="kc">больше сыра, без лука, не острый</div>
-          <div class="ki"><span>Хот-дог</span><span>×1</span></div>
-          <div class="kc">не острый</div>
-          <div class="ki"><span>Фри большая</span><span>×1</span></div>
-          <div class="ki"><span>Соус Фирменный</span><span>×1</span></div>
-        </div>
-        <figcaption><b>Просьба к блюду.</b> Гость написал её в WhatsApp своими словами — Амина поставила под нужным блюдом.</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="kt">
-          <div class="kh"><b>№ 440</b><span>доставка · 13:11</span></div>
-          <div class="ki"><span>Фахито</span><span>×2</span></div>
-          <div class="kc">добавка к заказу № 439 — отправить вместе</div>
-        </div>
-        <figcaption><b>Добавка.</b> Гость дозаказал после оформления — под блюдом сказано, к какому заказу оно относится, и курьер везёт всё одним рейсом.</figcaption>
-      </figure>
-    </div>
-    <p class="proof-src">Макеты по заказам Кясры 25 ноября.</p>
-  </section>
-
-  <section>
-    <p class="label">Приложение управляющего</p>
-    <p style="margin:0 0 18px;font-size:17px;max-width:36em">Принять заказ — только половина дела. Управляющий каждый день видит, сколько заработала доставка, кто вернулся и где теряются гости.</p>
-    <div class="mgr">
-      <div class="app mapp">
-        <div class="top2"><b>Сегодня</b><span class="mock-tag" style="margin:0">Макет</span></div>
-        <div class="mrow">
-          <div><b>46</b>заказов</div>
-          <div><b>51 200 ₽</b>выручка</div>
-          <div><b>1 113 ₽</b>средний чек</div>
-        </div>
-        <div class="mret"><b>14 из 46</b> заказов — от гостей, которые уже заказывали раньше</div>
-        <div class="msec">Где теряем гостей</div>
-        <div class="row hot"><div class="l1"><span>Ушли после «нет в наличии»</span><span>3</span></div><div class="l2">Чаще всего спрашивали: Фахито, Софт Гриль</div></div>
-        <div class="row"><div class="l1"><span>Написали, когда вы были закрыты</span><span>5</span></div><div class="l2">Из них 2 так и не заказали</div></div>
-        <div class="msec">Последние заказы</div>
-        <div class="row"><div class="l1"><span>№ 460 · 1 665 ₽</span><span class="badge">доставка</span></div><div class="l2">Мексикано, Kasra Бургер, Крисби 3 шт…</div></div>
-        <div class="row"><div class="l1"><span>№ 459 · 765 ₽</span><span class="badge o">самовывоз</span></div><div class="l2">Мексикано, Фахито</div></div>
-      </div>
-      <div class="mside">
-        <div class="big72">
-          <p class="n">72</p>
-          <p>раза за месяц гость у первого заведения услышал «нет в наличии» — и половина этих гостей ушла без заказа.</p>
-          <p class="k">Пока этого не видно, эти деньги просто уходят. В приложении это видно каждый день — и Амина теперь сама предлагает замену.</p>
-        </div>
-        <ul class="mlist">
-          <li>Показатели дня: заказы, выручка, средний чек</li>
-          <li>Сколько гостей вернулось</li>
-          <li>Все заказы: блюда и способ получения</li>
-          <li>Где теряем гостей — Амина считает раз в день</li>
-        </ul>
-      </div>
-    </div>
-    <p class="proof-src">Экран приложения — макет, цифры для примера. 72 случая — замер по перепискам первого заведения.</p>
-  </section>
-
-  <section>
-    <p class="label">Сопровождение</p>
-    <div class="grid two">
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        <h3>Следим круглосуточно</h3>
-        <p>Сбой видим сразу, тревога приходит нам на телефон даже ночью. Не ждём, пока вы позвоните</p>
-      </div>
-      <div class="card">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.6-6.4"/><path d="M21 3.5V9h-5.5"/></svg>
-        <h3>Дорабатываем постоянно</h3>
-        <p>Агент не стоит на месте. Новые возможности получают все клиенты — отдельно за них не платите</p>
-      </div>
-    </div>
-
-  </section>
-
-  <section>
-    <p class="label">Цена</p>
-    <div class="price">
-      <div class="pc">
-        <p class="kind">Внедрение под ключ, разово</p>
-        <p class="total">Всего 90 000&nbsp;₽</p>
-        <p class="plan">Тремя платежами:</p>
-        <ul class="pay3">
-          <li><b>30 000&nbsp;₽</b><span>при подписании договора</span></li>
-          <li><b>30 000&nbsp;₽</b><span>через месяц</span></li>
-          <li><b>30 000&nbsp;₽</b><span>ещё через месяц</span></li>
-        </ul>
-
-      </div>
-      <div class="pc">
-        <p class="kind">Подписка, каждый месяц</p>
-        <p class="now">12 000&nbsp;₽<span class="per"> / мес</span></p>
-        <ul class="pay">
-          <li>Работа Агента и связь с вашей кассой</li>
-          <li>Круглосуточное наблюдение</li>
-          <li>Все доработки Агента</li>
-        </ul>
-        <div class="alt"><b>Подписка — только после внедрения</b><span>Платить 12 000 ₽ в месяц вы начинаете, когда полностью оплатили внедрение. Пока идут три платежа за внедрение — подписки нет</span></div>
-      </div>
-    </div>
-
-  </section>
-
-
-  <section>
-    <p class="label">Что нужно от вас для запуска</p>
-    <ul class="need">
-      <li>Ваш номер WhatsApp<span>Тот, на который гости уже пишут. Новый номер не нужен</span></li>
-      <li>Доступ к iiko или другой вашей программе учёта<span>Меню, стоп-лист и заказы Амина берёт оттуда сама</span></li>
-      <li>Зоны и условия доставки<span>Куда возите, сколько стоит, от какой суммы бесплатно</span></li>
-      <li>Один человек на связи<span>Кассир или администратор — на сложные случаи, которые Амина передаёт</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <p class="label">Срок</p>
-    <div class="term">
-      <span class="n">1 месяц</span>
-      <p>От подписания договора до работы с живыми гостями</p>
-    </div>
-  </section>
-
-  <footer>
-    <p class="promise">Мы обещаем только то, что можем обеспечить. И обеспечиваем то, что пообещали.</p>
-    <p class="meta">Даима · Сотрудник, который работает всегда · 9 декабря 2026</p>
-  </footer>
-
+<div class="bar"><i id="bar"></i></div>
+<div class="brand">
+  <svg width="30" height="30" viewBox="0 0 100 100" aria-label="Даима">
+    <circle cx="50" cy="50" r="50" fill="#18E08C"/>
+    <g transform="translate(25,38.2) scale(0.05)">
+      <path fill="#14181A" fill-rule="evenodd" d="M993 178 L971 107 L941 59 L904 26 L851 4 L783 2 L697 29 L610 79 L498 162 L397 86 L300 29 L215 2 L158 2 L94 26 L39 83 L9 156 L0 261 L15 338 L46 399 L94 445 L158 469 L215 469 L300 443 L410 377 L498 309 L581 373 L697 443 L783 469 L840 469 L904 445 L943 410 L963 382 L993 294 Z M592 235 L618 213 L645 195 L651 189 L660 184 L667 178 L704 154 L715 149 L719 145 L754 127 L759 127 L765 123 L770 123 L779 118 L796 116 L798 114 L822 114 L825 116 L831 116 L846 125 L862 143 L871 158 L871 162 L879 184 L879 191 L882 193 L882 206 L884 208 L884 263 L882 265 L882 279 L875 296 L875 303 L868 314 L868 318 L855 338 L846 346 L831 355 L825 355 L822 357 L796 357 L794 355 L779 353 L776 351 L759 346 L748 340 L743 340 L700 316 L654 285 L647 279 L618 259 L610 250 L599 243 L592 237 Z M112 235 L114 232 L114 206 L116 204 L118 182 L134 145 L154 123 L167 116 L173 116 L175 114 L200 114 L202 116 L211 116 L213 118 L219 118 L221 121 L232 123 L279 145 L346 189 L353 195 L399 228 L406 235 L406 237 L344 285 L298 316 L259 336 L254 340 L250 340 L232 349 L228 349 L219 353 L213 353 L211 355 L204 355 L202 357 L175 357 L154 349 L140 336 L127 314 L127 309 L123 303 L118 281 L116 279 L116 268 L114 265 L114 239 Z"/>
+    </g>
+  </svg>
+  Даима
 </div>
+
+<main class="deck" id="deck">
+
+<section class="slide hero"><div class="in two">
+  <div>
+    <p class="kick">Тариф «Старт» · для заведения с одной точкой</p>
+    <h1>Агент принимает заказы в WhatsApp и помогает вашей доставке <em>зарабатывать больше</em></h1>
+    <div class="chips"><span><b>1 мин</b> до кассы</span><span><b>753</b> заказа</span><span><b>24/7</b></span></div>
+    <div class="hint"><b>→</b> листайте</div>
+  </div>
+  <div class="heroviz">
+    <div class="phone">
+      <div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
+      <div class="chat">
+        <div class="msg g">Мексикано 1
+Фахито 1
+На вынос<span class="t">11:57 <i class="tk">✓✓</i></span></div>
+        <div class="msg a">✨ Записала.<div class="chk">Мексикано — 385 р.<br>Фахито — 380 р.<br><b>Сумма: 765 р.</b></div>Оформляю?<span class="t">11:58</span></div>
+        <div class="msg g">Да<span class="t">11:58 <i class="tk">✓✓</i></span></div>
+        <div class="msg a">✨ ✅ Заказ № 459 в кассе<span class="t">11:58</span></div>
+      </div>
+    </div>
+    <div class="fb fb1"><b>1 минута</b><span>от сообщения до кассы</span></div>
+    <div class="fb fb2"><b>753</b><span>заказа уже приняла</span></div>
+    <div class="fb fb3"><b>24/7</b><span>без выходных</span></div>
+  </div>
+</div></section>
+<section class="slide"><div class="in">
+  <p class="kick">Знакомо?</p>
+  <h2>Гость написал — и ждёт ответа. Пока ждёт — <em>уходит к соседям</em></h2>
+  <p class="lead">Человек не всегда у телефона: молитва, пересменка, вечерний завал. А в пик сообщения копятся в очередь.</p>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">Решение · Агента зовут Амина</p><h2>Амина отвечает за секунды. <em>Всем сразу</em></h2><p class="lead">Считает чек по меню, отправляет заказ в кассу. Сложный случай — передаёт человеку.</p><div class="min"><b>1 минута</b><span>от первого сообщения до заказа в кассе</span></div></div>
+  <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
+<div class="chat">
+<div class="msg g">Мексикано 1
+Фахито 1
+На вынос<span class="t">11:57 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Записала.<div class="chk">Мексикано — 385 р.<br>Фахито — 380 р.<br><b>Сумма: 765 р.</b></div>Оформляю?<span class="t">11:58</span></div>
+<div class="msg g">Да<span class="t">11:58 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ ✅ Заказ № 459 в кассе. Можно забирать через 15–20 минут<span class="t">11:58</span></div>
+</div></div>
+</div></section><section class="slide dark"><div class="in">
+  <p class="kick">Уже работает</p>
+  <p class="huge" data-count="753">753</p>
+  <h2>заказа уже приняла Амина <em>у наших клиентов</em></h2>
+  <p class="lead">С живыми гостями, каждый день, без выходных.</p>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">Умная</p><h2>Пишут как угодно — <em>Амина поймёт</em></h2><p class="lead">По-русски и по-чеченски, с ошибками. Разбирает список из семи блюд с просьбами вроде «без болгарки». Узнаёт блюдо по картинке, понимает точку на карте вместо адреса.</p></div>
+  <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
+<div class="chat">
+<div class="msg g"><div class="pic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.6" stroke-linecap="round"><path d="M4 11a8 5 0 0116 0z"/><path d="M3.5 14h17M4.5 17.5h15"/></svg><b>МЕКСИКАНО</b></div>Вот этот хочу<span class="t">20:14 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Это Мексикано — 385 р. Добавить в заказ?<span class="t">20:14</span></div>
+<div class="msg g"><div class="pic" style="height:56px;flex-direction:row"><svg width="24" height="24" viewBox="0 0 24 24" fill="#14181A"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><b>Точка на карте</b></div>Доставка сюда<span class="t">20:15 <i class="tk">✓✓</i></span></div>
+
+</div></div>
+</div></section><section class="slide"><div class="in">
+  <p class="kick">Надёжная</p>
+  <h2>Там, где человек ошибается, <em>Амина — нет</em></h2>
+  <div class="vs">
+    <div class="vsh"><span>Оператор</span><span>Амина</span></div>
+    <div class="vsr"><span>Ошибается в цене, считает в уме</span><span>Цены и суммы — из вашей кассы</span></div>
+    <div class="vsr"><span>Забывает просьбу «без лука»</span><span>Ставит просьбу прямо под блюдом</span></div>
+    <div class="vsr"><span>Не знает, что блюдо кончилось</span><span>Видит стоп-лист и предлагает замену</span></div>
+    <div class="vsr"><span>Отвечает по одному</span><span>Отвечает всем сразу, за секунды</span></div>
+    <div class="vsr"><span>Устаёт, болеет, уходит на перерыв</span><span>Работает круглосуточно</span></div>
+  </div>
+  <p class="small" style="margin-top:12px">Жалоба, просьба позвать человека, изменение заказа — Амина сама передаёт кассиру.</p>
+</div></section><section class="slide dark"><div class="in">
+  <h2>Первые результаты <em>у клиента</em></h2>
+  <div class="nums">
+    <div class="num"><p class="n">Каждый 4-й гость вернулся</p><p>и заказал снова — за первые три недели работы Амины</p></div>
+    <div class="num"><p class="n">Чек вырос с 1&nbsp;725 до 2&nbsp;485&nbsp;₽</p><p>Амина подсказала, сколько не хватает до бесплатной доставки, — гость дозаказал</p></div>
+    <div class="num"><p class="n">Заказ на 780&nbsp;₽ не потерялся</p><p>Кухня не успевала, приём стоял на паузе — Амина сама написала гостю, когда приём открылся</p></div>
+  </div>
+  <p class="src">Замерено по перепискам и заказам первого клиента с Аминой.</p>
+</div></section><section class="slide"><div class="in">
+  <p class="kick">Главное</p>
+  <h2>Как Амина помогает <em>зарабатывать больше</em></h2>
+  <div class="three">
+    <div class="th"><div class="i">1</div><b>Не теряет гостей</b><span>Кухня не успевает, вы ещё закрыты, блюдо кончилось — гость всё равно уходит с заказом</span></div>
+    <div class="th"><div class="i">2</div><b>Поднимает чек</b><span>Показывает, сколько не хватает до бесплатной доставки, и предлагает то, что обычно берут к заказу</span></div>
+    <div class="th"><div class="i">3</div><b>Возвращает гостя</b><span>Сама сообщает, что заказ готов. Удобно заказывать — заказывают снова</span></div>
+  </div>
+</div></section><section class="slide mint"><div class="in">
+  <p class="dnum">1</p>
+  <h2>Не теряет гостей</h2>
+  <p class="lead">Кухня не успевает, вы ещё закрыты, блюдо кончилось — гость всё равно уходит с заказом</p>
+</div></section>
+<section class="slide"><div class="in two">
+  <div><p class="kick">1 · Не теряет гостей</p><h2>Кухня не успевает — <em>гость не теряется</em></h2><p class="lead">В завал кассир одной кнопкой ставит приём заказов на паузу. Амина запоминает каждого, кто написал в это время, и сама пишет ему, как только приём снова открыт.</p></div>
+  <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
+<div class="chat">
+<div class="msg g">Крисби бургер 1, Унаги чиккен 1, кола<span class="t">14:19 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Извините, сейчас мы временно не принимаем заказы. Напишем, как только начнём<span class="t">14:21</span></div>
+<div class="msg a">✨ Мы снова принимаем заказы. Ваш заказ ещё нужен?<span class="t">14:55</span></div>
+<div class="msg g">Да<span class="t">14:56 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ ✅ Заказ № 445. Сумма 780 р.<span class="t">14:57</span></div>
+</div></div>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">1 · Не теряет гостей</p><h2>Написал до открытия — <em>заказ уже ждёт</em></h2><p class="lead">Гость пишет, когда вы ещё закрыты. Амина не отпускает его: принимает заказ, и он уходит на кухню, как только вы открылись.</p></div>
+  <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div><span class="tag">Пример</span></div>
+<div class="chat">
+<div class="msg g">Мексикано 2, фри большая
+Самовывоз<span class="t">08:40 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Доброе утро! Мы пока закрыты. Записала:<div class="chk">Мексикано ×2 — 770 р.<br>Фри большая — 150 р.<br><b>Сумма: 920 р.</b></div>Передам на кухню сразу, как откроемся. Оформляю?<span class="t">08:40</span></div>
+<div class="msg g">Да<span class="t">08:41 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ ✅ Заказ принят. Напишу, когда будет готов<span class="t">08:41</span></div>
+</div></div>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">1 · Не теряет гостей</p><h2>Блюда нет — <em>Амина предложит похожее</em></h2><p class="lead">Вместо сухого «нет в наличии» Амина сразу предлагает замену из того, что сейчас есть. Гость не уходит искать в другом месте.</p></div>
+  <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div><span class="tag">Пример</span></div>
+<div class="chat">
+<div class="msg g">Фахито 2 и кола<span class="t">19:12 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Фахито сейчас закончилось. Похожее — Мексикано, 385 р. Записать вместо Фахито?<span class="t">19:12</span></div>
+<div class="msg g">Давай<span class="t">19:13 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Записала.<div class="chk">Мексикано ×2 — 770 р.<br>Кинза (Кола) — 125 р.<br><b>Сумма: 895 р.</b></div>Оформляю?<span class="t">19:13</span></div>
+</div></div>
+</div></section><section class="slide mint"><div class="in">
+  <p class="dnum">2</p>
+  <h2>Поднимает чек</h2>
+  <p class="lead">Гость сам добавляет к заказу — без уговоров</p>
+</div></section>
+<section class="slide"><div class="in two">
+  <div><p class="kick">2 · Поднимает чек</p><h2>Гость сам добирает <em>до бесплатной доставки</em></h2><p class="lead">В чеке Амина пишет, сколько не хватает до бесплатной доставки. Добавить блюдо гостю выгоднее, чем платить за доставку, — и он добавляет.</p><p class="small mh">Вспомнил что-то после оформления — Амина добавит к тому же заказу, курьер повезёт всё вместе.</p></div>
+  <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
+<div class="chat">
+<div class="msg a">✨ Записала.<div class="chk">Шаурма ×5, наггетсы, фри, соус, Липтон ×2<br><b>Сумма: 1 725 р.</b><span class="hl">🛵 До бесплатной доставки не хватает 275 р.</span></div>Оформляю?<span class="t">12:55</span></div>
+<div class="msg g">Да<span class="t">12:55 <i class="tk">✓✓</i></span></div>
+<div class="msg g">Ещё хотим добавить 2 фахито<span class="t">13:10 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Добавила к заказу. Вместе — 2 485 ₽, доставка бесплатная<span class="t">13:11</span></div>
+</div></div>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">2 · Поднимает чек</p><h2>«К этому <em>обычно берут</em>»</h2><p class="lead">Перед оформлением Амина один раз предлагает то, что обычно берут вместе: к бургеру — напиток, к остальному — гарнир или напиток. Не уговаривает и не повторяет.</p></div>
+  <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div><span class="tag">Пример</span></div>
+<div class="chat">
+<div class="msg g">Крисби бургер 2, доставка<span class="t">18:20 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Записала: Крисби Бургер ×2. К бургерам обычно берут колу — добавить 2 Кинзы по 125 р.?<span class="t">18:20</span></div>
+<div class="msg g">Да<span class="t">18:21 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ Записала.<div class="chk">Крисби Бургер ×2<br>Кинза (Кола) ×2 — 250 р.<br><b>Чек вырос на 250 р.</b></div>Оформляю?<span class="t">18:21</span></div>
+</div></div>
+</div></section><section class="slide mint"><div class="in">
+  <p class="dnum">3</p>
+  <h2>Возвращает гостя</h2>
+  <p class="lead">Удобно заказывать — заказывают снова</p>
+</div></section>
+<section class="slide"><div class="in two">
+  <div><p class="kick">3 · Возвращает гостя</p><h2>Гость не ждёт у стойки — <em>Амина сама скажет</em></h2><p class="lead">Кухня отметила заказ готовым в кассе — Амина тут же пишет гостю «можно забирать». Сервис как у больших сетей. А где удобно — туда возвращаются.</p></div>
+  <div class="phone"><div class="top"><div class="av"></div><div class="who">Ваше кафе · Амина<span>в сети</span></div></div>
+<div class="chat">
+<div class="msg g">Софт чикен 1
+Софт гриль 1
+На вынос<span class="t">21:46 <i class="tk">✓✓</i></span></div>
+<div class="msg a">✨ ✅ Заказ № 426. Можно забирать через 15–20 минут. Когда будет готов, я напишу<span class="t">21:47</span></div>
+<div class="msg a">✨ ✅ Заказ № 426 готов — можно забирать<span class="t">22:05</span></div>
+</div></div>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">Кухня</p><h2>Заказ сразу в кассе. <em>Просьба — под блюдом</em></h2>
+  <p class="lead">Кассиру не надо перебивать заказ руками. Повар не ищет просьбу гостя в переписке.</p>
+  <p class="small">Работает с любой кассой — iiko и другими: меню, цены и стоп-лист Амина берёт оттуда сама. Кассы нет — тоже не проблема: заказы приходят кассиру в приложение.</p></div>
+  <div class="kt">
+    <div class="kh"><b>№ 451</b><span>доставка · 20:35</span></div>
+    <div class="ki"><span>Крисби Бургер</span><span>×1</span></div>
+    <div class="kc">больше сыра, без лука, не острый</div>
+    <div class="ki"><span>Хот-дог</span><span>×1</span></div>
+    <div class="kc">не острый</div>
+    <div class="ki"><span>Фри большая</span><span>×1</span></div>
+  </div>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">Приложение кассира</p><h2>Все заказы — <em>в одном окне</em></h2>
+  <p class="lead">Кассир видит новые заказы, отмечает готовые. Кухня не успевает — одна кнопка, и приём встаёт на паузу. Амина в это время запоминает гостей и потом сама им пишет.</p></div>
+  <div class="dapp">
+    <div class="dh"><b>Заказы</b><span class="tag dk">Пример</span></div>
+    <div class="dtabs2"><span class="on">Новые · 2</span><span>Готовятся · 3</span><span>Готовы · 1</span></div>
+    <div class="drow"><div class="l1"><span>№ 460 · 1 665 ₽</span><span class="bd">доставка</span></div><div class="l2">Мексикано без болгарки, Kasra Бургер, Крисби 3 шт…</div></div>
+    <div class="drow"><div class="l1"><span>№ 459 · 765 ₽</span><span class="bd o">самовывоз</span></div><div class="l2">Мексикано, Фахито</div></div>
+    <div class="dpause"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="4" width="4.5" height="16" rx="1.5"/><rect x="14.5" y="4" width="4.5" height="16" rx="1.5"/></svg> Пауза приёма</div>
+  </div>
+</div></section><section class="slide"><div class="in">
+  <p class="kick">Приложение управляющего</p>
+  <h2>Что вы видите — <em>и что с этим делать</em></h2>
+  <div class="sd">
+    <div class="sdr"><div><b>Выручка и средний чек</b></div><div>Видно, растёт ли доставка и работают ли подсказки к заказу</div></div>
+    <div class="sdr"><div><b>Повторные заказы</b></div><div>Растёт доля постоянных — всё хорошо. Падает — пора проверить вкус, время доставки, упаковку</div></div>
+    <div class="sdr"><div><b>Ушли после «нет в наличии»</b></div><div>Видно, какие блюда кончаются чаще всего, — их стоит заготавливать больше. У первого клиента за месяц таких случаев было 72</div></div>
+    <div class="sdr"><div><b>Написали, когда вы закрыты</b></div><div>Видно, сколько гостей пишут до открытия, — может, пора открываться раньше</div></div>
+  </div>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">Приложение управляющего</p><h2>Вся доставка — <em>на одном экране</em></h2>
+  <p class="lead">Заказы, выручка, разговоры с гостями, повторные заказы и потери — за день, неделю или месяц.</p></div>
+  <div class="dapp">
+    <div class="dh"><b>Неделя</b><span class="tag dk">Пример</span></div>
+    <div class="dg3">
+      <div class="dc"><b>51 200 ₽</b><span>Выручка</span></div>
+      <div class="dc"><b>1 113 ₽</b><span>Средний чек</span></div>
+      <div class="dc"><b>46</b><span>Заказов</span></div>
+      <div class="dc"><b>58</b><span>Разговоров</span></div>
+      <div class="dc"><b>79%</b><span>С заказом</span></div>
+      <div class="dc"><b>2</b><span>Передано человеку</span></div>
+    </div>
+    <div class="dbox"><p class="dt">Где теряем гостей</p>
+      <div class="dl"><span>Написали, когда не работали, и не заказали</span><b>2</b></div>
+      <div class="dl"><span>Не заказали после «нет в наличии»</span><b>3</b></div>
+    </div>
+    <div class="dbox"><div class="dl"><span><b class="dbig">30%</b> повторные заказы<br><small>14 из 46 — от гостей, которые уже заказывали</small></span></div></div>
+  </div>
+</div></section><section class="slide"><div class="in two">
+  <div><p class="kick">Советы на неделю</p><h2>Амина подскажет, <em>какую акцию сделать и что снять</em></h2>
+  <p class="lead">Она видит все разговоры с гостями: о чём спрашивают, что заказывают вместе, что кончается. Раз в неделю — короткие советы для акций и соцсетей.</p></div>
+  <div class="dapp">
+    <div class="dh"><b>Советы на неделю</b><span class="tag dk">Пример</span></div>
+    <div class="adv"><span class="ai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18E08C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></span><div><b>Снимите ролик про Софт Гриль</b><span>Гости 31 раз спросили, что у него внутри. Покажите, как его собирают</span></div></div>
+    <div class="adv"><span class="ai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18E08C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg></span><div><b>Комбо на вторник</b><span>Во вторник заказов меньше всего. Софт Гриль + фри + кола по одной цене</span></div></div>
+    <div class="adv"><span class="ai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18E08C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18.5 9a4 4 0 010 6"/></svg></span><div><b>Напишите в статусе про доставку в сёла</b><span>Об этом спрашивали 24 раза за неделю</span></div></div>
+  </div>
+</div></section><section class="slide"><div class="in">
+  <p class="kick">Мы рядом</p>
+  <h2>Вы не остаётесь <em>один на один</em> с Аминой</h2>
+  <div class="three duo">
+    <div class="th"><b>Следим круглосуточно</b><span>Сбой видим сразу — тревога приходит нам на телефон даже ночью. Не ждём, пока вы позвоните</span></div>
+    <div class="th"><b>Дорабатываем постоянно</b><span>Амина не стоит на месте. Новые возможности получают все клиенты</span></div>
+  </div>
+</div></section><section class="slide dark"><div class="in">
+  <p class="kick">Цена · внедрение</p>
+  <h2>Внедрение под ключ — <em>90 000 ₽</em></h2>
+  <p class="lead">Платите не сразу, а тремя равными частями:</p>
+  <div class="pay3">
+    <div class="p3"><b>30 000 ₽</b><span>при подписании договора</span></div>
+    <div class="p3"><b>30 000 ₽</b><span>через месяц</span></div>
+    <div class="p3"><b>30 000 ₽</b><span>ещё через месяц</span></div>
+  </div>
+</div></section><section class="slide dark"><div class="in">
+  <p class="kick">Цена · подписка</p>
+  <h2>Подписка — <em>12 000 ₽ в месяц</em></h2>
+  <p class="lead">Работа Амины, связь с вашей кассой, круглосуточное наблюдение и все доработки.</p>
+  <div class="note2">Подписка начинается только после третьего платежа за внедрение. Пока вы платите за внедрение — за подписку не платите.</div>
+</div></section><section class="slide"><div class="in">
+  <p class="kick">Запуск</p>
+  <h2>Что нужно от вас</h2>
+  <ul class="need">
+    <li>Ваш номер WhatsApp<span>Тот, на который гости уже пишут</span></li>
+    <li>Доступ к вашей кассе<span>Любой. Кассы нет — меню заведём сами</span></li>
+    <li>Зоны и условия доставки<span>Куда возите, сколько стоит, от какой суммы бесплатно</span></li>
+    <li>Один человек на связи<span>Кассир или администратор — на сложные случаи</span></li>
+  </ul>
+  <div class="term"><b>1 месяц</b><span>от договора до работы с живыми гостями</span></div>
+</div></section>
+</main>
+
+<div class="cnt" id="cnt"></div>
+<div class="nav">
+  <button type="button" id="pv" aria-label="Назад">←</button>
+  <button type="button" class="nx" id="nx" aria-label="Дальше">→</button>
+</div>
+
 <script>
-document.querySelectorAll('.demo').forEach(function(d){
-  var bs=d.querySelectorAll('.dtabs button'), fs=d.querySelectorAll('.dfig');
-  bs.forEach(function(b){b.addEventListener('click',function(){
-    var i=+b.dataset.i;
-    bs.forEach(function(x,j){x.classList.toggle('on',j===i)});
-    fs.forEach(function(x,j){x.classList.toggle('on',j===i)});
-  })});
-});
+(function(){
+  var deck=document.getElementById('deck'), slides=deck.querySelectorAll('.slide'),
+      n=slides.length, bar=document.getElementById('bar'), cnt=document.getElementById('cnt'),
+      pv=document.getElementById('pv'), nx=document.getElementById('nx');
+  function cur(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+  function go(i){i=Math.max(0,Math.min(n-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+  function upd(){var i=cur();bar.style.width=((i+1)/n*100)+'%';cnt.textContent=(i+1)+' / '+n;pv.disabled=i===0;nx.disabled=i===n-1;document.body.classList.toggle('ondark',slides[i].classList.contains('dark'));document.body.classList.toggle('onmint',slides[i].classList.contains('mint'))}
+  deck.addEventListener('scroll',function(){window.requestAnimationFrame(upd)});
+  pv.onclick=function(){go(cur()-1)}; nx.onclick=function(){go(cur()+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur()+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur()-1)}
+  });
+  window.addEventListener('resize',function(){deck.style.scrollBehavior='auto';deck.scrollLeft=cur()*deck.clientWidth;deck.style.scrollBehavior='';upd()});
+  upd();
+  // движение
+  var POP='.msg,.drow,.dc,.dbox,.adv,.vsr,.sdr,.p3,.num,.th,.need li,.chips span,.dtabs2,.dpause,.kt .ki,.kt .kc,.row,.mrow,.mret';
+  slides.forEach(function(sl){
+    var inn=sl.querySelector('.in'), els=[];
+    if(inn.classList.contains('two')){
+      [].forEach.call(inn.children[0].children,function(e){els.push(e)});
+      [].slice.call(inn.children,1).forEach(function(e){els.push(e)});
+    } else [].forEach.call(inn.children,function(e){els.push(e)});
+    els.forEach(function(e,k){e.classList.add('anim');e.style.transitionDelay=(k*0.09)+'s'});
+    var base=inn.classList.contains('two')?0.45:0.3;
+    var msgs=sl.querySelectorAll('.msg'), others=sl.querySelectorAll(POP);
+    var k=0;[].forEach.call(others,function(e){if(e.classList.contains('msg'))return;e.classList.add('pop');e.style.transitionDelay=(base+0.25+k*0.07)+'s';k++});
+    [].forEach.call(msgs,function(e,j){e.classList.add('pop');e.style.transitionDelay=(base+0.2+j*0.42)+'s'});
+  });
+  function countUp(el){var to=+el.dataset.count,t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){if(!e.target.classList.contains('on')){e.target.classList.add('on');var c=e.target.querySelector('[data-count]');if(c)countUp(c)}}
+  })},{root:deck,threshold:0.55});
+  slides.forEach(function(sl){io.observe(sl)});
+})();
 </script>
 </body>
 </html>
